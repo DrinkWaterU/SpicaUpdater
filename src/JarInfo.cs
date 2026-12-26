@@ -13,6 +13,20 @@ namespace SpicaUpdater
 
     static class JarInfo
     {
+        // 打不開的壓縮檔（多半是下載到一半的）。只是被占住、沒有代號的都不算
+        public static bool Broken(string path)
+        {
+            try
+            {
+                using (var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var zip = new ZipArchive(file, ZipArchiveMode.Read))
+                    return zip.Entries.Count == 0;
+            }
+            catch (InvalidDataException) { return true; }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
+        }
+
         // 發布工具要用同一套讀法，順序改了兩邊一起改
         public static JarMeta Read(string path)
         {

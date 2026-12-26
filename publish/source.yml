@@ -144,7 +144,8 @@ mods:
   file: '[NPC物品]cnpc_items-1.3.1-forge-1.20.1.jar'
   sha256: 68c554a6856d3580ca9202220eff7af28e0b0036f412924a66ec501b4277e32e
   size: 1165131
-  可公開: false
+  可公開: true
+  備註: CC BY-NC 3.0，作者 Kriperinq、UrgedCrane；要標示作者、不能拿來賣
 - id: cnpcplus
   name: CNPC增强
   version: 4.1.0

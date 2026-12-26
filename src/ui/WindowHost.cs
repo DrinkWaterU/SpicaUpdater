@@ -6,7 +6,7 @@ using System.Diagnostics;
 namespace SpicaUpdater
 {
     // 更新核心的呼叫轉成畫面。沒有更新時核心不會叫任何一個，視窗就不會建立
-    class WindowHost : IHost
+    class WindowHost : IUpdateHost
     {
         readonly AppWindow window;
         readonly bool advancedLink;

@@ -31,6 +31,36 @@ namespace SpicaUpdater.Tests
         }
 
         [Test]
+        static void 占著清單檔名的壞檔移走_其他壞檔不碰()
+        {
+            var half = New.Take(New.Length / 2).ToArray();
+            var g = Sandbox.Game();
+            Make.Put(g.Mods, "Alpha-2.jar", half);
+            Make.Put(g.Mods, "別的壞檔.jar", half);
+            var p = Plan(g, Required());
+            Check.Eq("alpha-2.jar", Installs(p), "用原檔名");
+            Check.Eq("Alpha-2.jar", Backups(p), "壞的移走");
+
+            // 之前已經另外裝成 -spica 的，壞檔一樣要移走
+            Make.Put(g.Mods, "alpha-2-spica.jar", New);
+            p = Plan(g, Required());
+            Check.Eq("", Installs(p), "有好的了");
+            Check.Eq("Alpha-2.jar", Backups(p), "壞的移走");
+
+            // 手動下載的項目也一樣：壞檔留著遊戲開不了
+            g = Sandbox.Game();
+            Make.Put(g.Mods, "alpha-2.jar", half);
+            p = Plan(g, new M().Mod("alpha", "alpha-2.jar", New, null, "https://modrinth.com/x"));
+            Check.True(Backups(p) == "alpha-2.jar" && p.ManualMissing.Count == 1, "手動");
+
+            // 打得開、只是沒有代號的不算壞
+            g = Sandbox.Game();
+            Make.Put(g.Mods, "alpha-2.jar", Make.Zip("a.txt", "沒有代號"));
+            p = Plan(g, Required());
+            Check.True(Installs(p) == "alpha-2-spica.jar" && Backups(p) == "", "沒代號的不碰");
+        }
+
+        [Test]
         static void 必裝缺了就裝()
         {
             var p = Plan(Sandbox.Game(), Required());

@@ -13,7 +13,7 @@ csc() {
     -optimize+ -deterministic \
     -r:"$REF/mscorlib.dll" -r:"$REF/System.dll" -r:"$REF/System.Core.dll" -r:"$REF/System.Web.Extensions.dll" \
     -r:"$REF/System.IO.Compression.dll" -r:"$REF/System.IO.Compression.FileSystem.dll" \
-    -r:"$REF/System.Windows.Forms.dll" -r:"$REF/System.Drawing.dll" "$@"
+    -r:"$REF/System.Windows.Forms.dll" -r:"$REF/System.Drawing.dll" -r:"$REF/System.Management.dll" "$@"
 }
 
 SRC=""
@@ -23,8 +23,9 @@ if [ -f src/ui/crest.png ]; then RES="-resource:src/ui/crest.png,crest.png"; fi
 
 mkdir -p out
 if [ -f src/Program.cs ]; then
-  csc -target:winexe -win32manifest:app.manifest $RES -out:out/SpicaUpdater.exe $SRC
-  csc -target:winexe -win32manifest:app.manifest $RES -define:TEST -out:out/SpicaUpdater-test.exe $SRC
+  ICON="-win32icon:src/ui/crest.ico"
+  csc -target:winexe -win32manifest:app.manifest $ICON $RES -out:out/SpicaUpdater.exe $SRC
+  csc -target:winexe -win32manifest:app.manifest $ICON $RES -define:TEST -out:out/SpicaUpdater-test.exe $SRC
 else
   # 還沒有進入點時，至少確認不帶 TEST 也編得過
   csc -target:library -out:out/core-check.dll $SRC

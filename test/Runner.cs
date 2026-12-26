@@ -33,6 +33,12 @@ namespace SpicaUpdater.Tests
     {
         static int Main(string[] args)
         {
+            // 測行程相關的東西時，把自己複製一份當假的別人
+            if (args.Length == 2 && args[0] == "--fake-window")
+            {
+                SystemTests.FakeWindow(args[1]);
+                return 0;
+            }
             Console.OutputEncoding = new UTF8Encoding(false);
             var tests = Assembly.GetExecutingAssembly().GetTypes()
                 .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))

@@ -23,6 +23,7 @@ namespace SpicaUpdater
         public Action<string, bool> SetOption;
         public Action<bool> SetAskFirst, SetPaused;
         public Func<bool> Restore;      // 回傳有沒有還原成功
+        public Func<bool> GameOpen;     // 遊戲開著不能還原
         public Func<string> Report;     // 給管理員的那段文字
     }
 
@@ -176,6 +177,12 @@ namespace SpicaUpdater
                 if (Confirmed(ref confirmRestore))
                 {
                     confirmRestore = false;
+                    if (data.GameOpen != null && data.GameOpen())
+                    {
+                        restoreNote = T.CloseGameFirst;
+                        Rebuild();
+                        return;
+                    }
                     var ok = data.Restore != null && data.Restore();
                     restoreNote = ok ? T.Restored : T.RestoreNo;
                     if (ok) data.CanRestore = false;

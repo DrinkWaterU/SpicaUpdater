@@ -15,6 +15,9 @@ namespace SpicaUpdater
             };
         }
 
+        // 還沒有東西可按時先放著會動的畫面
+        public static Screen Loading(string title) { return new Screen { Title = title, Waiting = true }; }
+
         public static Screen Updating(IList<string> notes, int files, bool advanced)
         {
             return new Screen

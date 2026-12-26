@@ -52,6 +52,9 @@ namespace SpicaUpdater
             Action<ModEntry> require = e =>
             {
                 if (!wanted.Add(e.Id)) return;
+                // 占著清單檔名的壞檔留著遊戲就開不了；別的名字的壞檔不是我們的，不碰
+                mods.Where(x => x.Id == null && x.Size >= 0 && string.Equals(x.Name, e.File, StringComparison.OrdinalIgnoreCase)
+                    && !x.Matches(e) && JarInfo.Broken(x.Path)).ToList().ForEach(move);
                 var copies = Copies(e, mods).Where(x => !backup.Contains(x.Path)).ToList();
                 var on = copies.Where(x => !x.Disabled).ToList();
                 var keep = on.OrderByDescending(x => string.Equals(x.Name, e.File, StringComparison.OrdinalIgnoreCase)).FirstOrDefault(x => x.Matches(e));

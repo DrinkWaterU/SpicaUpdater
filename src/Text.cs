@@ -69,6 +69,9 @@ namespace SpicaUpdater
         public const string UpdateGroup = "更新";
         public const string AskFirst = "更新前先問我";
         public const string Pause = "暫停自動更新";
+        public const string ChangeIn = "＋ {0}";
+        public const string ChangeOut = "－ {0}";
+        public const string CloseGameFirst = "請先離開 Minecraft，再按一次";
         public const string Restore = "還原上次更新";
         public const string RestoreConfirm = "再按一次，確定還原";
         public const string Restored = "已經還原，下一版出來才會再更新";

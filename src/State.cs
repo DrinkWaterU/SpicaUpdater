@@ -24,6 +24,12 @@ namespace SpicaUpdater
 #pragma warning disable 0649 // 由 settings.json 填
         public string ManifestUrl, DownloadsDir;
         public bool Paused, AskFirst;
+        public string Channel; // "test" 讀測試清單，只給管理員手改
+        public string Kind, GameId, GameName, InstanceDir, GameRoot, PrismExe;
+        // 有沒有掛到 Prism、掛之前那兩行長怎樣
+        public bool Hooked, HookKnown;
+        public string HookOverride, HookPreLaunch;
+        public string ListVersion, LastResult;
 #pragma warning restore 0649
 
         public static Settings Load(string dir) { return Io.ReadJson<Settings>(Path.Combine(dir, "settings.json")) ?? new Settings(); }
