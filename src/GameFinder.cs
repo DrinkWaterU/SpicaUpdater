@@ -138,7 +138,7 @@ namespace SpicaUpdater
             return null;
         }
 
-        // 要確定是斯碧卡，才不會把整套模組裝進別的遊戲。只讀不寫
+        // 要確定是斯碧卡，才不會把整套模組裝進別的遊戲。不指定一定要有哪個模組：缺的正好是那個的玩家會永遠裝不起來。只讀不寫
         public static bool Qualifies(Game g, Manifest m)
         {
             try
@@ -146,7 +146,7 @@ namespace SpicaUpdater
                 if (!Directory.Exists(g.Paths.Mods)) return false;
                 if (Directory.EnumerateFiles(g.Paths.Mods).Count(f => f.EndsWith(".jar", StringComparison.OrdinalIgnoreCase)) < MinJars) return false;
                 var ids = new HashSet<string>(ModScan.Scan(g.Paths.Mods, HashCache.Load(g.Paths)).Where(x => x.Id != null).Select(x => x.Id));
-                return ids.Contains("customnpcs") && ids.Contains("mts") && m.Mods.Count(e => ids.Contains(e.Id)) * 2 >= m.Mods.Count;
+                return m.Mods.Count(e => ids.Contains(e.Id)) * 2 >= m.Mods.Count;
             }
             catch (IOException) { return false; }
             catch (UnauthorizedAccessException) { return false; }

@@ -128,8 +128,8 @@ namespace SpicaUpdater.Tests
             };
             Check.True(ok(37, new[] { "customnpcs", "mts", "a" }), "剛好 40 個、一半");
             Check.True(!ok(36, new[] { "customnpcs", "mts", "a" }), "39 個");
-            Check.True(!ok(40, new[] { "customnpcs", "a", "b" }), "沒有 mts");
-            Check.True(!ok(40, new[] { "mts", "a", "b" }), "沒有 customnpcs");
+            Check.True(ok(40, new[] { "customnpcs", "a", "b" }), "缺 mts 的玩家也認得");
+            Check.True(ok(40, new[] { "mts", "a", "b" }), "缺 customnpcs 的玩家也認得");
             Check.True(!ok(40, new[] { "customnpcs", "mts" }), "必裝不到一半");
         }
 
