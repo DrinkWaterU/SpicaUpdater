@@ -53,6 +53,8 @@ namespace SpicaUpdater
 
             shot("01-install", Screens.Install("Aden"));
             shot("02-install-longname", Screens.Install(LongName));
+            shot("00-loading", Screens.Loading(Text.Caption));
+            shot("00b-loading-updating", Screens.Loading(Text.Updating));
             shot("03-updating", Progress(Screens.Updating(ShortNotes(), 3, false), 2));
             shot("04-updating-long", Progress(Screens.Updating(LongNotes(), 128, true), 47));
             var later = Progress(Screens.Updating(LongNotes(), 3, false), 1);

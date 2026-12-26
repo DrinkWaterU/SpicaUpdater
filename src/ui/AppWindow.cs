@@ -298,7 +298,8 @@ namespace SpicaUpdater
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (e.CloseReason != CloseReason.UserClosing) { base.OnFormClosing(e); return; }
+            // 工作管理員之類的也會關視窗，不算按 X 的話程式會永遠等下去，Prism 就不開遊戲
+            if (e.CloseReason == CloseReason.WindowsShutDown) { base.OnFormClosing(e); return; }
             e.Cancel = true;
             var pressed = choice;
             Dismiss();
