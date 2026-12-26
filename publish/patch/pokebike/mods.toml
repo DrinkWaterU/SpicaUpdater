@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="pokebike"
+version="4.1"
+displayName="PokeBike"
+authors="LevelsFR x OurStory"
+description='''PokeBike adds Pokemon-inspired bicycles to Minecraft, with fast travel, a bike bell, client-side bike styles, color overrides, and in-game configuration.'''
+logoFile="assets/pokebike/icon.png"
+
+[[dependencies.pokebike]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.28,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pokebike]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pokebike]]
+modId="architectury"
+mandatory=true
+versionRange="[9.2.14,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.pokebike]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.8.4,)"
+ordering="AFTER"
+side="BOTH"

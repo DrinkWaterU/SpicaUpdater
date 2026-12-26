@@ -1,0 +1,16 @@
+# 複製成 local.yml 再改。local.yml 只留在自己電腦，不進 git。
+# Windows 路徑用斜線 /，不要加雙引號。
+client_mods: C:/你的遊戲/minecraft/mods
+server_mods: D:/你的伺服器/mods
+# 更新器自己的 GitHub 倉庫（帳號/倉庫名）。空著就不能 publish。
+repo: ""
+# 繁中語言檔的資料夾（source.yml 的 add 是相對於這裡；patch/ 開頭的在 publish/ 裡）
+lang_dir: D:/你的伺服器/tools/mod_lang
+# 不在 Modrinth、又要組裝的模組：官方原版 jar 放哪裡
+originals:
+  gvp: C:/下載/Kaminari Motor Work 2.6.1 16-20.jar
+# GPL 的自製外掛公開時要附原始碼：它的原始碼資料夾（要在 git 裡）
+plugin_source:
+  watermedia_youtube_plugin: D:/你的伺服器/plugin-src/WatermediaYoutube
+# 要跟著清單發新版更新器時才填 exe 位置，source.yml 同時寫 updater: {version: 2}
+updater_exe: ""

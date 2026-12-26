@@ -1,0 +1,18 @@
+{
+ "drop": [
+  "drop/"
+ ],
+ "add": [
+  {
+   "path": "lang/zh_tw.json",
+   "text": "{\"新\":\"繁中\"}"
+  },
+  {
+   "path": "資料/新檔.txt",
+   "text": "內容"
+  }
+ ],
+ "baseSha256": "a86a32e6557bc7a427124e098860abaf4bcf0a358c264611e8b71dc2bf7cfce8",
+ "sha256": "0c644737c2ba4b0c0336df8d22611381f38b1b2effa329ac1c6900a4b7d495c1",
+ "size": 571
+}
