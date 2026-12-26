@@ -21,10 +21,13 @@ namespace SpicaUpdater
 
     static class Program
     {
-        // 參數：沒有＝安裝或進階、install、hook（Prism 開始前）、play（捷徑）、recover
+        // 參數：沒有＝安裝或進階、install、hook（Prism 開始前）、play（捷徑）、recover、check
         [STAThread]
         static int Main(string[] argv)
         {
+            // 舊版換上我之前先試跑一次，看我開不開得起來
+            if (argv.Length > 0 && argv[0] == "check") return Config.CheckOk;
+
             // 任何執行緒出事都安靜結束：跳錯誤視窗會擋住 Prism 開遊戲
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException, false);
             AppDomain.CurrentDomain.UnhandledException += (s, e) => Environment.Exit(0);

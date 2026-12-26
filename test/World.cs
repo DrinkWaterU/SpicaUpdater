@@ -110,6 +110,7 @@ namespace SpicaUpdater.Tests
         public bool SkipRequested { get { return Skip; } }
         public bool AskFirst(IList<string> notes) { Calls.Add("ask"); return Ask; }
         public void WaitGameClosed(bool waiting) { Calls.Add("wait " + waiting); if (OnWait != null) OnWait(waiting); }
+        public void WaitOther(bool waiting) { Calls.Add("other " + waiting); if (OnWait != null) OnWait(waiting); }
         public bool RetryNetwork() { Retries++; return Retry(); }
         public bool ManualFile(ModEntry m, Func<bool> arrived) { Calls.Add("manual " + m.Id); return Manual(m, arrived); }
         public void Problem() { Problems++; }

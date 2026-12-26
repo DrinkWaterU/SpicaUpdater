@@ -88,6 +88,17 @@ namespace SpicaUpdater.Tests
         }
 
         [Test]
+        static void 新版更新器先試跑()
+        {
+            var dir = Sandbox.Dir();
+            foreach (var name in new[] { "SpicaUpdater.exe", "SpicaUpdater-test.exe" })
+                Check.True(new Machine().Works(Make.Put(dir, name + ".new", File.ReadAllBytes(Out(name)))), name);
+            Check.True(!new Machine().Works(Make.Put(dir, "壞的.new", new byte[] { 77, 90, 1 })), "開不起來");
+            Check.True(!new Machine().Works(Path.Combine(dir, "沒有.new")), "不在");
+            Check.True(!new Machine().Works(Path.Combine(Environment.SystemDirectory, "whoami.exe")), "別的程式");
+        }
+
+        [Test]
         static void 正式版不認得測試參數()
         {
             var release = File.ReadAllBytes(Out("SpicaUpdater.exe"));

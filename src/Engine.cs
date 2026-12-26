@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -13,6 +14,7 @@ namespace SpicaUpdater
         bool SkipRequested { get; }
         bool AskFirst(IList<string> notes);
         void WaitGameClosed(bool waiting);
+        void WaitOther(bool waiting);                 // 另一個更新器正在更新同一個遊戲
         bool RetryNetwork();                          // false＝先玩
         bool ManualFile(ModEntry m, Func<bool> arrived); // 開 m.Page，一直問 arrived 直到 true；false＝放棄
         void Problem();
@@ -61,6 +63,8 @@ namespace SpicaUpdater
 
         public TimeSpan CheckBudget = TimeSpan.FromSeconds(10); // 還沒開視窗前最多花多久
         public TimeSpan GamePoll = TimeSpan.FromSeconds(1);
+        public TimeSpan OtherQuiet = TimeSpan.FromSeconds(2); // 等別的更新器多久才開視窗
+        public Func<Manifest, bool> Accepts;                  // 不能確定是斯碧卡的遊戲才給
         public Manifest Latest { get; private set; }
 #if TEST
         public Action<string> Fault;
@@ -121,9 +125,9 @@ namespace SpicaUpdater
             }
             try
             {
-                using (var gate = Gate.TryEnter(game))
+                using (var gate = Enter(ct))
                 {
-                    if (gate == null) return Outcome.Nothing;
+                    if (gate == null) return Outcome.Skipped;
                     try { return work(); }
                     catch (OperationCanceledException) when (ct.IsCancellationRequested)
                     {
@@ -146,6 +150,28 @@ namespace SpicaUpdater
                 host.Problem();
                 return Outcome.Problem;
             }
+        }
+
+        // 別人正在更新就等它做完：直接放行的話，遊戲會在換到一半時打開。玩家不等了回 null
+        Gate Enter(CancellationToken ct)
+        {
+            var watch = Stopwatch.StartNew();
+            bool shown = false;
+            try
+            {
+                while (true)
+                {
+                    var gate = Gate.TryEnter(game);
+                    if (gate != null || Stop(ct)) return gate;
+                    if (!shown && watch.Elapsed >= OtherQuiet)
+                    {
+                        shown = true;
+                        host.WaitOther(true);
+                    }
+                    ct.WaitHandle.WaitOne(100);
+                }
+            }
+            finally { if (shown) host.WaitOther(false); }
         }
 
         // 有上次沒做完的要先還原；遊戲開著就等。回傳 false 表示玩家不等了
@@ -196,7 +222,7 @@ namespace SpicaUpdater
                 }
                 Latest = m = Manifest.Parse(json);
                 if (m.NeedsNewerUpdater) return Outcome.NeedUpdater;
-                if (m.Version == state.SkipVersion) return Outcome.Nothing;
+                if (m.Version == state.SkipVersion || (Accepts != null && !Accepts(m))) return Outcome.Nothing;
                 Point("checked");
 
                 cache = HashCache.Load(game);
@@ -367,7 +393,6 @@ namespace SpicaUpdater
         Outcome Manual(Manifest m, Plan plan, State state, HashCache cache, ref string folder, CancellationToken ct)
         {
             var dir = Downloader.Dir(game);
-            var downloads = settings.DownloadsDir ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
             var result = Outcome.Skipped;
             foreach (var e in plan.ManualMissing)
             {
@@ -383,7 +408,7 @@ namespace SpicaUpdater
                 }
                 var sha = e.Base == null ? e.Sha256 : e.Base.Sha256;
                 var size = e.Base == null ? e.Size : e.Base.Size;
-                Func<bool> arrived = () => Downloader.TakeFromFolder(downloads, sha, size, dir);
+                Func<bool> arrived = () => Downloader.TakeFromFolder(settings.DownloadsDir, sha, size, dir);
                 if (!arrived() && !(host.ManualFile(e, arrived) && arrived()))
                 {
                     if (!Stop(ct)) state.ManualSkipped = m.Version;

@@ -348,17 +348,26 @@ namespace SpicaUpdater.Tests
                 var info = new UpdaterInfo { Version = Config.Version + 1, Url = server.Url("new.exe"), Sha256 = Make.Sha(new byte[] { 3 }), Size = 3 };
                 Check.True(SelfUpdate.Newer(new Manifest { Updater = info }), "比較新");
                 Check.True(!SelfUpdate.Newer(new Manifest { Updater = new UpdaterInfo { Version = Config.Version } }), "一樣就不用");
-                Check.True(!SelfUpdate.Fetch(World.FastHttp(), info, home, TimeSpan.FromSeconds(5)), "指紋不對");
+                Check.True(!SelfUpdate.Fetch(World.FastHttp(), info, home, TimeSpan.FromSeconds(5), x => true), "指紋不對");
                 Check.Eq(1, Directory.GetFiles(home).Length, "舊的沒動、不留暫存");
                 info.Sha256 = Make.Sha(next);
                 server.Route("new.exe", n => new Reply { Delay = 3000, Body = next });
                 var watch = Stopwatch.StartNew();
-                Check.True(!SelfUpdate.Fetch(World.FastHttp(), info, home, TimeSpan.FromMilliseconds(300)), "超過時限");
+                Check.True(!SelfUpdate.Fetch(World.FastHttp(), info, home, TimeSpan.FromMilliseconds(300), x => true), "超過時限");
                 Check.True(watch.ElapsedMilliseconds < 2000, "沒有等");
                 server.Serve("new.exe", next);
-                Check.True(SelfUpdate.Fetch(World.FastHttp(), info, home, TimeSpan.FromSeconds(5)), "換好");
+                Check.True(!SelfUpdate.Fetch(World.FastHttp(), info, home, TimeSpan.FromSeconds(5), x => false), "開不起來的不換");
+                Check.True(Io.Sha256(exe) == Make.Sha(new byte[] { 1 }) && Directory.GetFiles(home).Length == 1, "舊的還在");
+                Check.True(SelfUpdate.Fetch(World.FastHttp(), info, home, TimeSpan.FromSeconds(5), x => true), "換好");
                 Check.Eq(Make.Sha(next), Io.Sha256(exe), "內容");
             }
+        }
+
+        [Test]
+        static void 下載資料夾問Windows()
+        {
+            var at = Roots.Real().Downloads;
+            Check.True(Path.IsPathRooted(at) && Directory.Exists(at), "找得到");
         }
 
         [Test]

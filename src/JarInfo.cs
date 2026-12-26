@@ -23,6 +23,7 @@ namespace SpicaUpdater
                     return zip.Entries.Count == 0;
             }
             catch (InvalidDataException) { return true; }
+            catch (ArgumentException) { return true; } // 裡面的檔名是亂碼
             catch (IOException) { return false; }
             catch (UnauthorizedAccessException) { return false; }
         }

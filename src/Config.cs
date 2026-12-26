@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Runtime.InteropServices;
 
 namespace SpicaUpdater
 {
@@ -7,6 +8,7 @@ namespace SpicaUpdater
     {
         public const string Repo = "OWNER/REPO";
         public const int Version = 1; // 跟清單的 updater.version 比
+        public const int CheckOk = 42; // 其他參數出什麼事都回 0，要用不一樣的數字才認得出來。舊版會認，不能改
 
         public static string ManifestUrl(string channel)
         {
@@ -19,10 +21,21 @@ namespace SpicaUpdater
     {
         public const string HomeName = "SpicaUpdater"; // 掛上的指令和移除時的檢查都認這個名字
 
-        public string UserProfile, AppData, LocalAppData, Desktop, StartMenu, CommonStartMenu, ProgramFiles, ProgramFilesX86;
+        public string UserProfile, AppData, LocalAppData, Desktop, Downloads, StartMenu, CommonStartMenu, ProgramFiles, ProgramFilesX86;
 
         public string Home { get { return Path.Combine(LocalAppData, HomeName); } }
-        public string Downloads { get { return Path.Combine(UserProfile, "Downloads"); } }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        static extern int SHGetKnownFolderPath([MarshalAs(UnmanagedType.LPStruct)] Guid id, uint flags, IntPtr token, out IntPtr path);
+
+        // 有人把「下載」搬到別的硬碟，要問 Windows 才知道在哪
+        static string RealDownloads()
+        {
+            IntPtr text;
+            var result = SHGetKnownFolderPath(new Guid("374DE290-123F-4565-9164-39C4925E467B"), 0, IntPtr.Zero, out text);
+            try { return result == 0 ? Marshal.PtrToStringUni(text) : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"); }
+            finally { Marshal.FreeCoTaskMem(text); }
+        }
 
         public static Roots Real()
         {
@@ -33,6 +46,7 @@ namespace SpicaUpdater
                 AppData = at(Environment.SpecialFolder.ApplicationData),
                 LocalAppData = at(Environment.SpecialFolder.LocalApplicationData),
                 Desktop = at(Environment.SpecialFolder.DesktopDirectory),
+                Downloads = RealDownloads(),
                 StartMenu = at(Environment.SpecialFolder.StartMenu),
                 CommonStartMenu = at(Environment.SpecialFolder.CommonStartMenu),
                 ProgramFiles = at(Environment.SpecialFolder.ProgramFiles),
@@ -52,6 +66,7 @@ namespace SpicaUpdater
                 AppData = appData,
                 LocalAppData = Path.Combine(user, "AppData", "Local"),
                 Desktop = Path.Combine(user, "Desktop"),
+                Downloads = Path.Combine(user, "Downloads"),
                 StartMenu = Path.Combine(appData, "Microsoft", "Windows", "Start Menu"),
                 CommonStartMenu = Path.Combine(dir, "ProgramData", "Start Menu"),
                 ProgramFiles = Path.Combine(dir, "Program Files"),

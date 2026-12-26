@@ -61,6 +61,16 @@ namespace SpicaUpdater.Tests
         }
 
         [Test]
+        static void 裡面檔名是亂碼的也算壞檔()
+        {
+            var g = Sandbox.Game();
+            var data = Make.Zip("aQb.txt", "x");
+            for (int i = 0; i + 2 < data.Length; i++)
+                if (data[i] == 'a' && data[i + 1] == 'Q' && data[i + 2] == 'b') data[i + 1] = 1;
+            Check.True(JarInfo.Broken(Make.Put(g.Mods, "x.jar", data)), "亂碼");
+        }
+
+        [Test]
         static void 必裝缺了就裝()
         {
             var p = Plan(Sandbox.Game(), Required());

@@ -54,7 +54,7 @@ namespace SpicaUpdater
             shot("01-install", Screens.Install("Aden"));
             shot("02-install-longname", Screens.Install(LongName));
             shot("00-loading", Screens.Loading(Text.Caption));
-            shot("00b-loading-updating", Screens.Loading(Text.Updating));
+            shot("00b-loading-updating", Screens.WaitOther());
             shot("03-updating", Progress(Screens.Updating(ShortNotes(), 3, false), 2));
             shot("04-updating-long", Progress(Screens.Updating(LongNotes(), 128, true), 47));
             var later = Progress(Screens.Updating(LongNotes(), 3, false), 1);
@@ -76,8 +76,8 @@ namespace SpicaUpdater
             shot("14-problem", Screens.Problem());
             Main(dir, "15-problem-copied", scale, Screens.Problem(), true);
             shot("16-done-prism", Screens.DonePrism());
-            shot("17-done-curseforge", Screens.DoneShortcut("Aden"));
-            shot("18-done-curseforge-longname", Screens.DoneShortcut(LongName));
+            shot("17-done-curseforge", Screens.DoneShortcut("Aden", Text.ShortcutCurseForge));
+            shot("18-done-curseforge-longname", Screens.DoneShortcut(LongName, Text.ShortcutTaken));
             shot("19-done-no-launcher", Screens.DoneNoLauncher());
             shot("20-removed", Screens.Removed());
 

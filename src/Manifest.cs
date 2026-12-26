@@ -109,7 +109,8 @@ namespace SpicaUpdater
         public readonly List<RemoveRule> Remove = new List<RemoveRule>();
         public ModEntry Pack;
         public string PackDesc;
-        public bool NeedsNewerUpdater { get { return Format > Supported; } }
+        bool unreadable;
+        public bool NeedsNewerUpdater { get { return unreadable || Format > Supported; } }
 
         public static Manifest Parse(string json)
         {
@@ -129,13 +130,24 @@ namespace SpicaUpdater
                 return m;
             }
 
-            m.Version = Text(d, "version");
+            try { m.ReadRest(d); }
+            // 有新版更新器的話，看不懂可能是自己太舊：先更新自己
+            catch (ManifestException) when (SelfUpdate.Newer(m))
+            {
+                return new Manifest { Format = m.Format, Version = m.Version, Updater = m.Updater, unreadable = true };
+            }
+            return m;
+        }
+
+        void ReadRest(Dictionary<string, object> d)
+        {
+            Version = Text(d, "version");
             foreach (var n in List(d, "notes"))
             {
                 if (!(n is string)) throw new ManifestException("notes 只能是文字");
-                m.Notes.Add((string)n);
+                Notes.Add((string)n);
             }
-            m.Mods.AddRange(List(d, "mods").Select(x => ReadEntry(Object(x, "mods"))));
+            Mods.AddRange(List(d, "mods").Select(x => ReadEntry(Object(x, "mods"))));
             foreach (var x in List(d, "options"))
             {
                 var o = Object(x, "options");
@@ -145,12 +157,12 @@ namespace SpicaUpdater
                     Recommended = Flag(o, "recommended"), Main = ReadEntry(Object(Get(o, "main"), "main"))
                 };
                 option.Needs.AddRange(List(o, "needs").Select(n => ReadEntry(Object(n, "needs"))));
-                m.Options.Add(option);
+                Options.Add(option);
             }
             foreach (var x in List(d, "remove"))
             {
                 var r = Object(x, "remove");
-                m.Remove.Add(new RemoveRule { Id = Text(r, "id").ToLowerInvariant(), Force = Flag(r, "force") });
+                Remove.Add(new RemoveRule { Id = Text(r, "id").ToLowerInvariant(), Force = Flag(r, "force") });
             }
             if (d.ContainsKey("pack"))
             {
@@ -158,11 +170,10 @@ namespace SpicaUpdater
                 var file = Text(p, "file");
                 // 之後要靠檔名認出舊版，格式不能亂
                 if (!PackName.IsMatch(file)) throw new ManifestException("材質包檔名要是 SPICA-pack-v數字.zip：" + file);
-                m.Pack = new ModEntry { Name = file, File = file, Sha256 = Hash(p), Size = Size(p), Url = Link(Text(p, "url"), UrlRules.Download) };
-                m.PackDesc = Optional(p, "desc") ?? "";
+                Pack = new ModEntry { Name = file, File = file, Sha256 = Hash(p), Size = Size(p), Url = Link(Text(p, "url"), UrlRules.Download) };
+                PackDesc = Optional(p, "desc") ?? "";
             }
-            m.Check();
-            return m;
+            Check();
         }
 
         // 互相矛盾的清單整份不用

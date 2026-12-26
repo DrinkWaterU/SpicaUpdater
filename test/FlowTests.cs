@@ -85,6 +85,7 @@ namespace SpicaUpdater.Tests
         public bool GameRunning(GamePaths game) { return Running(game); }
         public bool Start(ProcessStartInfo info) { Started.Add(info); return true; }
         public void Wait(ProcessStartInfo info) { Waited.Add(info); }
+        public bool Works(string exe) { return true; }
         public void DeleteLater(string dir) { Deleted.Add(dir); }
     }
 
@@ -159,6 +160,48 @@ namespace SpicaUpdater.Tests
 
     static class FlowTests
     {
+        static string Done(string shortcut) { return string.Format(Text.DoneShortcut, shortcut); }
+
+        [Test]
+        static void 桌面已經有玩家的斯碧卡_不蓋掉也不刪掉()
+        {
+            using (var pc = new Pc())
+            {
+                pc.CurseForge();
+                var his = pc.Desktop(Text.ShortcutCurseForge);
+                Shortcut.Create(his, pc.PrismExe, "他的");
+                var before = Io.Sha256(his);
+                pc.Run("");
+                pc.Run("install");
+                Check.Eq(before, Io.Sha256(his), "沒蓋掉");
+                Check.Eq(pc.Installed, Shortcut.Target(pc.Desktop(Text.ShortcutTaken)), "換個名字");
+                Check.True(pc.Ui.Saw(Done(Text.ShortcutTaken)), "告訴他點哪一個");
+                pc.Ui.OnAdvanced.Enqueue(d => AdvancedExit.Uninstall);
+                pc.Run("", true);
+                Check.True(File.Exists(his) && !File.Exists(pc.Desktop(Text.ShortcutTaken)), "只移掉自己的");
+            }
+        }
+
+        [Test]
+        static void 複製出來改成別的模組包就不動它()
+        {
+            using (var pc = new Pc())
+            {
+                Installed(pc);
+                var same = Path.Combine(pc.Prism("複製的"), "minecraft");
+                var other = Path.Combine(pc.Prism("別的模組包"), "minecraft");
+                foreach (var id in new[] { "customnpcs", "mts" }) File.Delete(Path.Combine(other, "mods", id + ".jar"));
+                Make.Put(Path.Combine(other, "mods"), "other.jar", Make.Jar("other", "1"));
+                Make.Put(Path.Combine(other, "mods"), "other2.jar", Make.Jar("other2", "1"));
+                pc.InstanceMcDir = other;
+                pc.Run("hook", true);
+                Check.True(!Pc.Updated(other), "別的模組包不動");
+                pc.InstanceMcDir = same;
+                pc.Run("hook", true);
+                Check.True(Pc.Updated(same), "還是斯碧卡的照常更新");
+            }
+        }
+
         [Test]
         static void Prism安裝_再裝一次_移除後設定檔原樣()
         {
@@ -246,7 +289,7 @@ namespace SpicaUpdater.Tests
                 string target, args;
                 Check.True(Shortcut.Read(pc.Desktop(Text.ShortcutCurseForge), out target, out args) && args == "play", "玩的捷徑");
                 var done = pc.Ui.Asked.Last();
-                Check.True(done.Title == Text.DoneShortcut && done.Under == null, "不提 CurseForge");
+                Check.True(done.Title == Done(Text.ShortcutCurseForge) && done.Under == null, "不提 CurseForge");
                 Check.Eq("--launch a", pc.Machine.Started.Single().Arguments, "開 Prism");
             }
         }
@@ -261,7 +304,7 @@ namespace SpicaUpdater.Tests
                 Shortcut.Create(lnk, pc.PrismExe, "");
                 pc.Run("");
                 var done = pc.Ui.Asked.Last();
-                Check.True(done.Title == Text.DoneShortcut && done.Under.Contains("Aden 的包"), "提示按哪一個");
+                Check.True(done.Title == Done(Text.ShortcutCurseForge) && done.Under.Contains("Aden 的包"), "提示按哪一個");
                 Check.Eq(lnk, pc.Machine.Started.Single().FileName, "開 CurseForge");
                 Check.Eq(0, pc.Machine.Closes, "不管 Prism");
 
@@ -305,7 +348,7 @@ namespace SpicaUpdater.Tests
                 });
                 Shortcut.Create(Path.Combine(pc.Roots.StartMenu, "CurseForge.lnk"), pc.PrismExe, "");
                 pc.Run("");
-                Check.Eq(Text.FindGame + "," + Text.CloseGame + "," + Text.InstallTitle + "," + Text.DoneShortcut,
+                Check.Eq(Text.FindGame + "," + Text.CloseGame + "," + Text.InstallTitle + "," + Done(Text.ShortcutCurseForge),
                     string.Join(",", pc.Ui.Asked.Select(s => s.Title)), "畫面順序");
                 Check.Eq(custom, pc.Settings.GameRoot, "裝到找到的那個");
             }

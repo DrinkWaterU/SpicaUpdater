@@ -100,6 +100,17 @@ namespace SpicaUpdater.Tests
         static JarMeta Read(byte[] data) { return JarInfo.Read(Make.Put(Sandbox.Dir(), "x.jar", data)); }
 
         [Test]
+        static void 清單_看不懂但有新版更新器就先更新自己()
+        {
+            var m = new M { Updater = new { version = Config.Version + 1, url = "https://github.com/a/b/releases/download/files/x.exe", sha256 = Make.Sha(new byte[] { 1 }), size = 1 } };
+            m.Mod("a", "../a.jar", new byte[] { 1 });
+            var got = m.Parse();
+            Check.True(got.NeedsNewerUpdater && got.Updater.Version == Config.Version + 1 && got.Mods.Count == 0, "只留更新器");
+            m.Updater = new { version = Config.Version, url = "https://github.com/a/b/releases/download/files/x.exe", sha256 = Make.Sha(new byte[] { 1 }), size = 1 };
+            Rejected(m, "更新器已經是最新的，就是清單真的壞了");
+        }
+
+        [Test]
         static void 讀jar_取第一個mods的代號_多行說明不誤認()
         {
             var j = Read(Make.Zip("META-INF/mods.toml",

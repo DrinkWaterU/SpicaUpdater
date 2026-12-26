@@ -47,7 +47,7 @@ namespace SpicaUpdater
 
         // 裝好、移除
         public const string DonePrism = "好了！以後照平常開遊戲就會自動更新。";
-        public const string DoneShortcut = "好了！以後要玩，先點桌面的『斯碧卡』。";
+        public const string DoneShortcut = "好了！以後要玩，先點桌面的『{0}』。";
         public const string Done = "好了！";
         public const string PlayAsUsual = "照平常開遊戲";
         public const string StartPlay = "開始玩";
@@ -58,6 +58,7 @@ namespace SpicaUpdater
         // 桌面捷徑的名字
         public const string ShortcutPrism = "斯碧卡更新";
         public const string ShortcutCurseForge = "斯碧卡";
+        public const string ShortcutTaken = "斯碧卡（自動更新）"; // 桌面已經有別的「斯碧卡」時用
 
         // 進階頁
         public const string Changes = "這次換了哪些檔";

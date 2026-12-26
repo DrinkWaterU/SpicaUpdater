@@ -82,7 +82,10 @@ namespace SpicaUpdater
             var root = string.IsNullOrEmpty(InstanceMcDir) ? s.GameRoot : InstanceMcDir;
             if (string.IsNullOrEmpty(root) || !Directory.Exists(root)) return;
             current = new Game { Kind = s.Kind, Name = s.GameName, Paths = new GamePaths(root) };
-            RunUpdate(NewEngine(current.Paths, ui.Host(false)), "hook", CancellationToken.None);
+            var engine = NewEngine(current.Paths, ui.Host(false));
+            // 在 Prism 複製遊戲時指令會一起複製，那份可能已經改成別的模組包
+            if (!Same(root, s.GameRoot)) engine.Accepts = m => GameFinder.Qualifies(current, m);
+            RunUpdate(engine, "hook", CancellationToken.None);
         }
 
         void Recover()
@@ -126,13 +129,13 @@ namespace SpicaUpdater
                 if (latest != null && latest.Version != null) s.ListVersion = latest.Version;
             });
             if (outcome == Outcome.NeedUpdater) return Relaunch(latest.Updater, verb);
-            if (SelfUpdate.Newer(latest) && File.Exists(Installed)) SelfUpdate.Fetch(http, latest.Updater, Home, SelfUpdateBudget);
+            if (SelfUpdate.Newer(latest) && File.Exists(Installed)) SelfUpdate.Fetch(http, latest.Updater, Home, SelfUpdateBudget, machine.Works);
             return false;
         }
 
         bool Relaunch(UpdaterInfo u, string verb)
         {
-            if (Relaunched || u == null || !SelfUpdate.Fetch(http, u, Home, SelfUpdateBudget)) return false;
+            if (Relaunched || u == null || !SelfUpdate.Fetch(http, u, Home, SelfUpdateBudget, machine.Works)) return false;
             var info = new ProcessStartInfo(Installed, Join(new[] { verb }.Concat(ExtraArgs))) { UseShellExecute = false };
             info.EnvironmentVariables[SelfUpdate.Marker] = "1";
             machine.Wait(info);

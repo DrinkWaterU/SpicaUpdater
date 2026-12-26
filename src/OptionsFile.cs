@@ -18,6 +18,16 @@ namespace SpicaUpdater
 
         static string Read(string path) { return Raw.GetString(File.ReadAllBytes(path)); }
 
+        // 有人把它設成唯讀，免得遊戲改掉按鍵設定；我們只動材質包那格，寫完設回去
+        static void Write(string path, string text)
+        {
+            var was = File.GetAttributes(path);
+            bool locked = (was & FileAttributes.ReadOnly) != 0;
+            if (locked) File.SetAttributes(path, was & ~FileAttributes.ReadOnly);
+            try { Io.WriteAtomic(path, Raw.GetBytes(text)); }
+            finally { if (locked) File.SetAttributes(path, was); }
+        }
+
         public static List<string> Applied(string path)
         {
             if (!File.Exists(path)) return new List<string>();
@@ -87,7 +97,7 @@ namespace SpicaUpdater
                 if (!Fits(text, e)) throw new IOException("options.txt 跟剛才不一樣");
                 text = Change(text, e);
             }
-            Io.WriteAtomic(path, Raw.GetBytes(text));
+            Write(path, text);
         }
 
         // 只改回還是我們寫的那樣的行；之後遊戲改過的就不動
@@ -101,7 +111,7 @@ namespace SpicaUpdater
                 var back = new Edit { Key = e.Key, Old = e.New, New = e.Old };
                 if (Fits(text, back)) text = Change(text, back);
             }
-            if (text != before) Io.WriteAtomic(path, Raw.GetBytes(text));
+            if (text != before) Write(path, text);
         }
 
         static string Change(string text, Edit e)

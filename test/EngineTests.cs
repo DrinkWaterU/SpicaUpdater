@@ -436,10 +436,17 @@ namespace SpicaUpdater.Tests
                 thread.Start();
                 Check.True(entered.WaitOne(5000), "第一個進到換檔");
                 w.Tune = null;
-                Check.Eq(Outcome.Nothing, w.Run(), "第二個不做事");
+                w.Host.Skip = true;
+                Check.Eq(Outcome.Skipped, w.Run(), "第二個不等了");
+                w.Host.Skip = false;
                 Check.True(Engine.Recover(w.Game), "recover 不插手");
                 Check.True(File.Exists(Path.Combine(w.Game.Work, "journal.json")), "沒有被別人還原");
-                release.Set();
+                // 第二個等到第一個做完才放行，遊戲才不會在換到一半時打開
+                w.Host.Calls.Clear();
+                w.Host.OnWait = waiting => { if (waiting) release.Set(); };
+                w.Tune = e => e.OtherQuiet = TimeSpan.FromMilliseconds(50);
+                Check.Eq(Outcome.Nothing, w.Run(), "等完發現已經是新的");
+                Check.Eq("other True,other False", string.Join(",", w.Host.Calls.Where(c => c.StartsWith("other"))), "等的時候有畫面");
                 thread.Join();
                 Check.Eq(Outcome.Updated, one, "第一個做完");
                 CheckUpdated(w);
@@ -600,6 +607,23 @@ namespace SpicaUpdater.Tests
             {
                 Check.Eq(Outcome.Updated, w.Run(), "沒有 options");
                 Check.True(!File.Exists(w.Game.Options), "不替遊戲建");
+            }
+        }
+
+        [Test]
+        static void options_唯讀的也改得了_改完還是唯讀()
+        {
+            using (var w = PackWorld(OldOptions))
+            {
+                File.SetAttributes(w.Game.Options, FileAttributes.ReadOnly);
+                try
+                {
+                    Check.Eq(Outcome.Updated, w.Run(), "更新");
+                    Check.Eq(OldOptions.Replace("v17", "v18"), w.OptionsText(), "只改那一格");
+                    Check.True((File.GetAttributes(w.Game.Options) & FileAttributes.ReadOnly) != 0, "還是唯讀");
+                    Check.Eq(Outcome.Nothing, w.Run(), "不會每次都更新");
+                }
+                finally { File.SetAttributes(w.Game.Options, FileAttributes.Normal); }
             }
         }
 

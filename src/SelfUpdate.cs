@@ -14,25 +14,16 @@ namespace SpicaUpdater
 
         public static bool Newer(Manifest m) { return m != null && m.Updater != null && m.Updater.Version > Config.Version; }
 
-        // 下載、核對、換上；超過時限或任何問題都回 false，舊的照用
-        public static bool Fetch(Http http, UpdaterInfo u, string home, TimeSpan limit)
+        // 下載、核對、試跑、換上；超過時限或任何問題都回 false，舊的照用
+        public static bool Fetch(Http http, UpdaterInfo u, string home, TimeSpan limit, Func<string, bool> works)
         {
             try
             {
-                var target = Installed(home);
-                if (File.Exists(target) && Io.Sha256(target) == u.Sha256) return true;
+                if (File.Exists(Installed(home)) && Io.Sha256(Installed(home)) == u.Sha256) return true;
                 var data = new MemoryStream();
                 using (var budget = new CancellationTokenSource(limit))
                     http.Download(u.Url, u.Size, data, n => { }, null, budget.Token);
-                var tmp = target + ".new";
-                Io.WriteAtomic(tmp, data.ToArray());
-                try
-                {
-                    if (Io.Sha256(tmp) != u.Sha256) return false;
-                    Place(home, data.ToArray());
-                    return true;
-                }
-                finally { File.Delete(tmp); }
+                return Place(home, data.ToArray(), exe => Io.Sha256(exe) == u.Sha256 && works(exe));
             }
             catch (Exception e) when (e is NetworkException || e is ContentException || e is OperationCanceledException
                 || e is IOException || e is UnauthorizedAccessException)
@@ -41,23 +32,31 @@ namespace SpicaUpdater
             }
         }
 
+        // 整份寫好、確認能用才換名字上去，中途斷電也不會只剩半個。
         // 用內容寫出新檔（不帶「從網路下載」的記號）。正在執行的舊版刪不掉但可以改名
-        public static void Place(string home, byte[] data)
+        public static bool Place(string home, byte[] data, Func<string, bool> works = null)
         {
             var target = Installed(home);
-            Directory.CreateDirectory(home);
+            var next = target + ".new";
+            Io.WriteAtomic(next, data);
+            if (works != null && !works(next))
+            {
+                Io.Patient(() => File.Delete(next));
+                return false;
+            }
             string old = null;
             if (File.Exists(target))
             {
                 old = target + "." + DateTime.Now.Ticks + ".old";
                 Io.Move(target, old);
             }
-            try { Io.WriteAtomic(target, data); }
+            try { Io.Move(next, target); }
             catch
             {
                 if (old != null && !File.Exists(target)) Io.Move(old, target);
                 throw;
             }
+            return true;
         }
 
         public static void Clean(string home)

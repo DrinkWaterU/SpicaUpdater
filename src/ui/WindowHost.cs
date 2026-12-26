@@ -73,6 +73,12 @@ namespace SpicaUpdater
             else if (!skip) window.Show(Screens.CloseGame(), Chosen);
         }
 
+        public void WaitOther(bool waiting)
+        {
+            if (!waiting) Resume();
+            else if (!skip) window.Show(Screens.WaitOther(), Chosen);
+        }
+
         public bool RetryNetwork()
         {
             var again = window.Ask(Screens.Network()) == Text.Retry;

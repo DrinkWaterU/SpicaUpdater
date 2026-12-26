@@ -18,6 +18,12 @@ namespace SpicaUpdater
         // 還沒有東西可按時先放著會動的畫面
         public static Screen Loading(string title) { return new Screen { Title = title, Waiting = true }; }
 
+        // 另一個更新器在更新同一個遊戲
+        public static Screen WaitOther()
+        {
+            return new Screen { Title = Text.Updating, Waiting = true, Corner = Text.NotNow, OnClose = Text.NotNow };
+        }
+
         public static Screen Updating(IList<string> notes, int files, bool advanced)
         {
             return new Screen
@@ -63,11 +69,11 @@ namespace SpicaUpdater
         public static Screen DonePrism() { return new Screen { Title = Text.DonePrism, Button = Text.StartPlay }; }
 
         // gameName 只有 CurseForge 要給（提示再按哪一個的 Play）
-        public static Screen DoneShortcut(string gameName)
+        public static Screen DoneShortcut(string gameName, string shortcut)
         {
             return new Screen
             {
-                Title = Text.DoneShortcut, Button = Text.StartPlay,
+                Title = string.Format(Text.DoneShortcut, shortcut), Button = Text.StartPlay,
                 Under = gameName == null ? null : string.Format(Text.PressPlay, gameName)
             };
         }

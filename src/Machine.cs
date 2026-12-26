@@ -17,6 +17,7 @@ namespace SpicaUpdater
         bool GameRunning(GamePaths game);
         bool Start(ProcessStartInfo info);
         void Wait(ProcessStartInfo info); // 開起來並等它結束
+        bool Works(string exe);           // 新版更新器開得起來
         void DeleteLater(string dir);     // 自己結束後刪掉更新器的資料夾
     }
 
@@ -103,6 +104,25 @@ namespace SpicaUpdater
             }
             catch (Win32Exception) { } // 被防毒擋下之類的，當作沒更新
             catch (FileNotFoundException) { }
+        }
+
+        // 新版一開就當掉、被防毒擋下的話，換上去以後就再也沒有人能更新它
+        public bool Works(string exe)
+        {
+            if (!Mine(exe)) return false;
+            try
+            {
+                using (var p = Process.Start(new ProcessStartInfo(exe, "check") { UseShellExecute = false, CreateNoWindow = true }))
+                {
+                    if (p.WaitForExit(5000)) return p.ExitCode == Config.CheckOk;
+                    try { p.Kill(); }
+                    catch (InvalidOperationException) { }
+                    p.WaitForExit(1000);
+                    return false;
+                }
+            }
+            catch (Win32Exception) { return false; }
+            catch (FileNotFoundException) { return false; }
         }
 
         public void DeleteLater(string dir)

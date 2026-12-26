@@ -187,7 +187,7 @@ namespace SpicaUpdater
             var quit = Busy(Text.Updating);
             if (RunUpdate(engine, "install", quit.Token)) return;
 
-            var done = !s.Hooked ? Screens.DoneShortcut(game.Kind == Game.CurseForge ? game.Name : null)
+            var done = !s.Hooked ? Screens.DoneShortcut(game.Kind == Game.CurseForge ? game.Name : null, Path.GetFileNameWithoutExtension(PlayLink()))
                 : Launcher.Find(roots, game, s.PrismExe) != null ? Screens.DonePrism() : Screens.DoneNoLauncher();
             var pressed = ui.Ask(done);
             ui.Close();
@@ -235,6 +235,15 @@ namespace SpicaUpdater
 
         string Link(string name) { return Path.Combine(roots.Desktop, name + ".lnk"); }
 
+        bool Ours(string link) { return string.Equals(Shortcut.Target(link), Installed, StringComparison.OrdinalIgnoreCase); }
+
+        // 桌面上已經有玩家自己的「斯碧卡」時換一個名字，不蓋掉他的
+        string PlayLink()
+        {
+            var link = Link(Text.ShortcutCurseForge);
+            return !File.Exists(link) || Ours(link) ? link : Link(Text.ShortcutTaken);
+        }
+
         // 掛上指令的人點捷徑是開進階；沒掛的人點捷徑是玩
         void MakeShortcuts(bool hooked)
         {
@@ -244,9 +253,10 @@ namespace SpicaUpdater
                 // 少了這個捷徑一樣會自動更新
                 catch (Exception e) { if (current != null) Io.Log(current.Paths, "建不了捷徑：" + e.Message); }
                 RemoveShortcut(Text.ShortcutCurseForge);
+                RemoveShortcut(Text.ShortcutTaken);
                 return;
             }
-            Shortcut.Create(Link(Text.ShortcutCurseForge), Installed, Join(new[] { "play" }.Concat(ExtraArgs)));
+            Shortcut.Create(PlayLink(), Installed, Join(new[] { "play" }.Concat(ExtraArgs)));
             RemoveShortcut(Text.ShortcutPrism);
         }
 
@@ -254,8 +264,7 @@ namespace SpicaUpdater
         void RemoveShortcut(string name)
         {
             var link = Link(name);
-            var target = Shortcut.Target(link);
-            if (target == null || !string.Equals(target, Installed, StringComparison.OrdinalIgnoreCase)) return;
+            if (!Ours(link)) return;
             try { File.Delete(link); }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
@@ -269,6 +278,7 @@ namespace SpicaUpdater
             if (s.Hooked) Unhook(s);
             RemoveShortcut(Text.ShortcutPrism);
             RemoveShortcut(Text.ShortcutCurseForge);
+            RemoveShortcut(Text.ShortcutTaken);
             var settings = Path.Combine(Home, "settings.json");
             if (File.Exists(settings)) File.Delete(settings); // 先刪：資料夾晚點才清得掉
             ui.Ask(Screens.Removed());
@@ -372,6 +382,7 @@ namespace SpicaUpdater
             public void Progress(int done, int total, double part) { }
             public bool AskFirst(IList<string> notes) { return false; }
             public void WaitGameClosed(bool waiting) { }
+            public void WaitOther(bool waiting) { }
             public bool RetryNetwork() { return false; }
             public bool ManualFile(ModEntry m, Func<bool> arrived) { return false; }
             public void Problem() { }

@@ -1,5 +1,7 @@
 using System;
+using System.ComponentModel;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
@@ -58,6 +60,19 @@ namespace SpicaUpdater
 
         public static void Move(string from, string to) { Patient(() => File.Move(from, to)); }
 
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true, ExactSpelling = true)]
+        static extern bool MoveFileExW(string from, string to, uint flags);
+
+        // 一步蓋過去。File.Replace 會先把舊檔改成別的名字，剛好斷電的話檔案就不見了
+        static void Over(string from, string to)
+        {
+            const uint ReplaceAndFlush = 0x1 | 0x8;
+            if (MoveFileExW(from, to, ReplaceAndFlush)) return;
+            var error = new Win32Exception();
+            if (error.NativeErrorCode == 5) throw new UnauthorizedAccessException(error.Message + "：" + to);
+            throw new IOException(error.Message + "：" + to);
+        }
+
         // 先寫進磁碟再換名字：任何時候被關掉，檔案不是舊的就是新的
         public static void WriteAtomic(string path, byte[] data)
         {
@@ -70,8 +85,7 @@ namespace SpicaUpdater
                     file.Write(data, 0, data.Length);
                     file.Flush(true);
                 }
-                if (File.Exists(path)) Patient(() => File.Replace(tmp, path, null));
-                else Move(tmp, path);
+                Patient(() => Over(tmp, path));
             }
             finally
             {
