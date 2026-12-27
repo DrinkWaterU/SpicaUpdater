@@ -8,7 +8,8 @@
 # 官方檔、下載頁對應、curseforge：pages 指令填的。curseforge 可以手填專案代號幫它找。
 # 頁面待確認: true 是從 jar 抄來的網址，確認是那個檔的官方下載頁後刪掉這行。
 # 允許手動: true 代表你決定新的必裝模組讓玩家自己抓。
-notes: []
+notes:
+- 離開影片畫框時，遊戲不會再當掉
 updater: null
 pack:
   file: SPICA-pack-v18.zip
