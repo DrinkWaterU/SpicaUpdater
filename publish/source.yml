@@ -9,17 +9,18 @@
 # 頁面待確認: true 是從 jar 抄來的網址，確認是那個檔的官方下載頁後刪掉這行。
 # 允許手動: true 代表你決定新的必裝模組讓玩家自己抓。
 notes:
+- 材質包 v21：香料球與彈簧球芯的圖示，魔導生物追球時的愛心和香味
 - 新增樂器模組 Music Maker：可以演奏樂器、自己寫樂譜、跟朋友合奏
 - 伺服器也換上了，沒更新會連不進來
 - 材質包 v20：新的跨年外觀；肩上坐著魔導生物時，頭飾不會再跟牠疊在一起
 updater:
   version: 2
 pack:
-  file: SPICA-pack-v20.zip
+  file: SPICA-pack-v21.zip
   desc: 學院專屬的物品與外觀圖案
-  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v20/SPICA-pack-v20.zip
-  sha256: 5644049b103a43c17b9616ada285e483eb817ec9f7dc13eb0f207d8385ae6718
-  size: 30655939
+  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v21/SPICA-pack-v21.zip
+  sha256: fb0a48f5eee764eb968e9cb01a7ac96c533e26040a92c9f483fbf5d7aaceb449
+  size: 30670186
 mods:
 - id: alltheleaks
   name: All The Leaks
