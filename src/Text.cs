@@ -38,7 +38,7 @@ namespace SpicaUpdater
         public const string Retry = "再試一次";
         public const string PlayAnyway = "先玩，可能進不了伺服器";
         public const string FindGame = "請打開遊戲，然後放著";
-        public const string FindGameBody = "我會自己找到";
+        public const string FindGameBody = "看到 Minecraft 標題畫面後等一下，我會自己找到";
         public const string Missing = "還差一個檔案。";
         public const string MissingBody = "按下面，等網頁自己下載完，其他都不用按，這裡會自動繼續。";
         public const string OpenPage = "開啟網頁";

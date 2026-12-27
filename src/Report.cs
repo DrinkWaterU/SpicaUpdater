@@ -12,7 +12,7 @@ namespace SpicaUpdater
     {
         const int Lines = 50;
 
-        public static string Make(Roots roots, Settings s, Game game)
+        public static string Make(Roots roots, Settings s, Game game, IEnumerable<string> looked = null)
         {
             var text = new StringBuilder();
             Action<string, object> add = (name, value) => text.Append(name).Append('：').Append(value ?? "不知道").Append("\r\n");
@@ -22,6 +22,11 @@ namespace SpicaUpdater
             add("遊戲名稱", game == null ? null : game.Name);
             add("遊戲位置", game == null ? null : game.Paths.Root);
             add("最後一次結果", s.LastResult);
+            if (looked != null && looked.Any())
+            {
+                text.Append("找過：\r\n");
+                foreach (var line in looked) text.Append(line).Append("\r\n");
+            }
             if (game != null)
             {
                 text.Append("紀錄：\r\n");

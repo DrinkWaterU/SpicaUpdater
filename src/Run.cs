@@ -30,6 +30,7 @@ namespace SpicaUpdater
         readonly IMachine machine;
         readonly Http http;
         Game current; // 這次在處理哪個遊戲，回報和紀錄用
+        readonly List<string> looked = new List<string>(); // 找遊戲時看過哪些地方，回報用
         string listVersion; // 還沒裝好、設定裡沒有時給回報用
 
         public string Self;                             // 正在執行的 exe
@@ -175,7 +176,7 @@ namespace SpicaUpdater
                 var game = current ?? FromSettings(s);
                 s.ListVersion = s.ListVersion ?? listVersion;
                 if (game == null) s.LastResult = s.LastResult ?? "找不到遊戲";
-                return Report.Make(roots, s, game);
+                lock (looked) return Report.Make(roots, s, game, looked);
             }
             catch (Exception e) { return Report.Hide("回報產生不了：" + e.Message, roots.UserProfile); }
         }

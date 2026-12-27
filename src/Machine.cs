@@ -42,8 +42,8 @@ namespace SpicaUpdater
                     foreach (var process in found)
                         using (process)
                         {
-                            var line = process["CommandLine"] as string;
-                            if (line != null && Mine(line)) list.Add(line);
+                            var line = process["CommandLine"] as string ?? ""; // 用系統管理員身分開的讀不到
+                            if (Mine(line)) list.Add(line);
                         }
             }
             catch (ManagementException) { }

@@ -10,7 +10,8 @@
 # 允許手動: true 代表你決定新的必裝模組讓玩家自己抓。
 notes:
 - 離開影片畫框時，遊戲不會再當掉
-updater: null
+updater:
+  version: 2
 pack:
   file: SPICA-pack-v19.zip
   desc: 學院專屬的物品與外觀圖案

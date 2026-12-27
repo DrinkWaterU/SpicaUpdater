@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security;
 
 namespace SpicaUpdater
 {
@@ -27,9 +28,35 @@ namespace SpicaUpdater
             var data = Path.Combine(roots.AppData, "PrismLauncher");
             foreach (var dir in Folders(PrismInstances(data)))
                 if (File.Exists(Path.Combine(dir, "instance.cfg"))) Add(games, Game.Prism, dir);
-            foreach (var dir in Folders(Path.Combine(roots.UserProfile, "curseforge", "minecraft", "Instances")))
-                Add(games, Game.CurseForge, dir);
+            foreach (var dir in CurseForgeInstances(roots).SelectMany(Folders)) Add(games, Game.CurseForge, dir);
             return games.OrderByDescending(g => g.LastPlayed).ToList();
+        }
+
+        // CurseForge 可以把遊戲放到別的硬碟。位置記在登錄檔和 storage.json，不同版本不一定兩邊都有
+        public static List<string> CurseForgeInstances(Roots roots)
+        {
+            var found = new List<string>();
+            foreach (var root in new[] { roots.CurseForgeSetting, CurseForgeStorage(roots), Path.Combine(roots.UserProfile, "curseforge", "minecraft") })
+            {
+                if (string.IsNullOrWhiteSpace(root)) continue;
+                try { found.Add(Path.GetFullPath(Path.Combine(root.Trim(), "Instances"))); }
+                catch (Exception e) when (e is ArgumentException || e is NotSupportedException || e is IOException || e is SecurityException) { }
+            }
+            return found.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        }
+
+        // minecraft-settings 的值是包在字串裡的 JSON
+        static string CurseForgeStorage(Roots roots)
+        {
+            try
+            {
+                var all = Io.ReadJson<Dictionary<string, object>>(Path.Combine(roots.AppData, "CurseForge", "storage.json"));
+                object value;
+                if (all == null || !all.TryGetValue("minecraft-settings", out value)) return null;
+                var set = value is string ? Io.Json().DeserializeObject((string)value) : value;
+                return set is Dictionary<string, object> && ((Dictionary<string, object>)set).TryGetValue("minecraftRoot", out value) ? value as string : null;
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is InvalidOperationException) { return null; }
         }
 
         static string PrismInstances(string data)
@@ -139,17 +166,26 @@ namespace SpicaUpdater
         }
 
         // 要確定是斯碧卡，才不會把整套模組裝進別的遊戲。不指定一定要有哪個模組：缺的正好是那個的玩家會永遠裝不起來。只讀不寫
-        public static bool Qualifies(Game g, Manifest m)
+        // look：給回報用，記下這個遊戲為什麼算或不算
+        public static bool Qualifies(Game g, Manifest m, Action<string> look = null)
         {
+            var about = g.Kind + "｜" + g.Paths.Root + "｜";
+            Func<string, bool, bool> say = (why, ok) =>
+            {
+                if (look != null) look(about + why);
+                return ok;
+            };
             try
             {
-                if (!Directory.Exists(g.Paths.Mods)) return false;
-                if (Directory.EnumerateFiles(g.Paths.Mods).Count(f => f.EndsWith(".jar", StringComparison.OrdinalIgnoreCase)) < MinJars) return false;
+                if (!Directory.Exists(g.Paths.Mods)) return say("沒有 mods", false);
+                var jars = Directory.EnumerateFiles(g.Paths.Mods).Count(f => f.EndsWith(".jar", StringComparison.OrdinalIgnoreCase));
+                if (jars < MinJars) return say("模組 " + jars + " 個，太少", false);
                 var ids = new HashSet<string>(ModScan.Scan(g.Paths.Mods, HashCache.Load(g.Paths)).Where(x => x.Id != null).Select(x => x.Id));
-                return m.Mods.Count(e => ids.Contains(e.Id)) * 2 >= m.Mods.Count;
+                var hit = m.Mods.Count(e => ids.Contains(e.Id));
+                return say("模組 " + jars + " 個，必裝對到 " + hit + "/" + m.Mods.Count, hit * 2 >= m.Mods.Count);
             }
-            catch (IOException) { return false; }
-            catch (UnauthorizedAccessException) { return false; }
+            catch (IOException e) { return say("讀不了：" + e.Message, false); }
+            catch (UnauthorizedAccessException e) { return say("讀不了：" + e.Message, false); }
         }
     }
 }

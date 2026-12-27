@@ -1,13 +1,15 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Security;
+using Microsoft.Win32;
 
 namespace SpicaUpdater
 {
     static class Config
     {
         public const string Repo = "DrinkWaterU/SpicaUpdater";
-        public const int Version = 1; // 跟清單的 updater.version 比
+        public const int Version = 2; // 跟清單的 updater.version 比
         public const int CheckOk = 42; // 其他參數出什麼事都回 0，要用不一樣的數字才認得出來。舊版會認，不能改
 
         public static string ManifestUrl(string channel)
@@ -23,6 +25,8 @@ namespace SpicaUpdater
 
         public string UserProfile, AppData, LocalAppData, Desktop, Downloads, StartMenu, CommonStartMenu, ProgramFiles, ProgramFilesX86;
 
+        public string CurseForgeSetting; // CurseForge 在登錄檔記的位置，沒有就是 null
+
         public string Home { get { return Path.Combine(LocalAppData, HomeName); } }
 
         [DllImport("shell32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
@@ -37,6 +41,13 @@ namespace SpicaUpdater
             finally { Marshal.FreeCoTaskMem(text); }
         }
 
+        static string RealCurseForge()
+        {
+            try { return Registry.GetValue(@"HKEY_CURRENT_USER\Software\Overwolf\CurseForge", "minecraft_root", null) as string; }
+            catch (SecurityException) { return null; }
+            catch (IOException) { return null; }
+        }
+
         public static Roots Real()
         {
             Func<Environment.SpecialFolder, string> at = Environment.GetFolderPath;
@@ -47,6 +58,7 @@ namespace SpicaUpdater
                 LocalAppData = at(Environment.SpecialFolder.LocalApplicationData),
                 Desktop = at(Environment.SpecialFolder.DesktopDirectory),
                 Downloads = RealDownloads(),
+                CurseForgeSetting = RealCurseForge(),
                 StartMenu = at(Environment.SpecialFolder.StartMenu),
                 CommonStartMenu = at(Environment.SpecialFolder.CommonStartMenu),
                 ProgramFiles = at(Environment.SpecialFolder.ProgramFiles),

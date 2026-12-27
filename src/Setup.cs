@@ -22,7 +22,7 @@ namespace SpicaUpdater
                 return;
             }
             var busy = Busy(Text.Caption);
-            var game = GameFinder.Find(roots).FirstOrDefault(g => !busy.IsCancellationRequested && GameFinder.Qualifies(g, m));
+            var game = Look().FirstOrDefault(g => !busy.IsCancellationRequested && GameFinder.Qualifies(g, m, Looked));
             if (busy.IsCancellationRequested) return;
             if (game == null) game = WaitForGame(m);
             while (game != null)
@@ -55,6 +55,18 @@ namespace SpicaUpdater
             var quit = new CancellationTokenSource();
             ui.Show(Screens.Loading(title), x => quit.Cancel());
             return quit;
+        }
+
+        List<Game> Look()
+        {
+            foreach (var dir in GameFinder.CurseForgeInstances(roots)) Looked("curseforge｜" + dir + "｜" + (Directory.Exists(dir) ? "有這個資料夾" : "沒有這個資料夾"));
+            return GameFinder.Find(roots);
+        }
+
+        void Looked(string line)
+        {
+            lock (looked)
+                if (looked.Count < 30 && !looked.Contains(line)) looked.Add(line);
         }
 
         string ListUrl() { return ManifestUrl ?? Config.ManifestUrl(Load().Channel); }
@@ -92,7 +104,7 @@ namespace SpicaUpdater
         Game Choose(Manifest m)
         {
             var busy = Busy(Text.Caption);
-            var games = GameFinder.Find(roots).Where(g => !busy.IsCancellationRequested && GameFinder.Qualifies(g, m)).ToList();
+            var games = Look().Where(g => !busy.IsCancellationRequested && GameFinder.Qualifies(g, m, Looked)).ToList();
             if (busy.IsCancellationRequested) return null;
             if (games.Count >= 2)
             {
@@ -119,8 +131,10 @@ namespace SpicaUpdater
                 foreach (var line in machine.JavaCommandLines())
                 {
                     var game = GameFinder.FromRunningJava(new[] { line });
+                    // 命令列裡有登入資料，不能整行記下來
+                    if (game == null) Looked("開著的 java｜" + (line == "" ? "看不到它的指令" : "讀不到位置"));
                     if (game == null || rejected.Contains(game.Paths.Root)) continue;
-                    if (GameFinder.Qualifies(game, m))
+                    if (GameFinder.Qualifies(game, m, Looked))
                     {
                         found = game;
                         return true;

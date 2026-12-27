@@ -103,6 +103,7 @@ namespace SpicaUpdater.Tests
         public readonly string Download, PrismExe;
         public string InstanceMcDir;
         public bool Relaunched;
+        public App App;
 
         public Pc()
         {
@@ -120,12 +121,12 @@ namespace SpicaUpdater.Tests
 
         public void Run(string verb, bool fromInstalled = false)
         {
-            var app = new App(Roots, Ui, Machine, World.FastHttp())
+            App = new App(Roots, Ui, Machine, World.FastHttp())
             {
                 Self = fromInstalled ? Installed : Download, ManifestUrl = Server.Url("manifest.json"),
                 InstanceMcDir = InstanceMcDir, Relaunched = Relaunched, FindPoll = TimeSpan.Zero, GamePoll = TimeSpan.FromMilliseconds(5)
             };
-            app.Run(verb);
+            App.Run(verb);
         }
 
         static void Fill(string root, int daysAgo)
@@ -351,6 +352,31 @@ namespace SpicaUpdater.Tests
                 Check.Eq(Text.FindGame + "," + Text.CloseGame + "," + Text.InstallTitle + "," + Done(Text.ShortcutCurseForge),
                     string.Join(",", pc.Ui.Asked.Select(s => s.Title)), "畫面順序");
                 Check.Eq(custom, pc.Settings.GameRoot, "裝到找到的那個");
+            }
+        }
+
+        [Test]
+        static void 找不到遊戲_問管理員看得出找過哪裡()
+        {
+            using (var pc = new Pc())
+            {
+                var few = Path.Combine(pc.Roots.UserProfile, "curseforge", "minecraft", "Instances", "小包");
+                Make.Put(Path.Combine(few, "mods"), "alpha-1.jar", Pc.Old);
+                pc.Machine.Java.Add("");
+                pc.Machine.Java.Add("javaw --accessToken 很秘密 -jar x.jar");
+                var report = "";
+                pc.Ui.On(Text.FindGame, (s, until) =>
+                {
+                    until();
+                    until();
+                    report = pc.App.ReportText();
+                    return null;
+                });
+                pc.Run("");
+                Check.True(report.Contains("小包") && report.Contains("模組 1 個"), "找到但不合格的：" + report);
+                Check.True(report.Contains("讀不到位置"), "開著但認不出來的");
+                Check.True(!report.Contains("很秘密"), "登入資料不能進報告");
+                Check.True(!report.Contains(pc.Roots.UserProfile), "使用者資料夾遮掉");
             }
         }
 

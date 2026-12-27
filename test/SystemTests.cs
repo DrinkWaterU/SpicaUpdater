@@ -170,6 +170,44 @@ namespace SpicaUpdater.Tests
             }
         }
 
+        // CurseForge 讓玩家把遊戲放到別的硬碟；設定檔的值是包在字串裡的 JSON
+        static string Storage(string root)
+        {
+            var inner = Io.Json().Serialize(new Dictionary<string, object> { { "minecraftRoot", root }, { "preferredRelease", 0 } });
+            return Io.Json().Serialize(new Dictionary<string, object> { { "session-counter", 3 }, { "minecraft-settings", inner } });
+        }
+
+        [Test]
+        static void 找CurseForge搬到別處的遊戲()
+        {
+            Action<string, string> pack = (root, name) => Directory.CreateDirectory(Path.Combine(root, "Instances", name, "mods"));
+            Func<Roots, string> names = r => string.Join(",", GameFinder.Find(r).Select(g => g.Name).OrderBy(n => n, StringComparer.Ordinal));
+
+            var roots = Roots.Under(Sandbox.Dir());
+            var moved = Path.Combine(Sandbox.Dir(), "D 槽", "CurseForge", "minecraft");
+            pack(moved, "Aden");
+            Check.Eq("", names(roots), "沒有線索");
+
+            var app = Path.Combine(roots.AppData, "CurseForge");
+            Make.Put(app, "storage.json", Encoding.UTF8.GetBytes(Storage(moved)));
+            Check.Eq("Aden", names(roots), "storage.json");
+            Check.Eq(Game.CurseForge, GameFinder.Find(roots)[0].Kind, "種類");
+
+            // 兩邊都有、預設位置也有，同一個只算一次
+            roots.CurseForgeSetting = moved.Replace('\\', '/') + "/";
+            pack(Path.Combine(roots.UserProfile, "curseforge", "minecraft"), "Old");
+            Check.Eq("Aden,Old", names(roots), "不重複");
+
+            // 設定檔壞掉或格式變了，還有登錄檔和預設位置
+            foreach (var bad in new[] { "{", "[]", "{\"minecraft-settings\":\"{\"}", "{\"minecraft-settings\":5}", "{\"minecraft-settings\":{\"minecraftRoot\":\"a|b<\"}}" })
+            {
+                Make.Put(app, "storage.json", Encoding.UTF8.GetBytes(bad));
+                Check.Eq("Aden,Old", names(roots), bad);
+            }
+            roots.CurseForgeSetting = null;
+            Check.Eq("Old", names(roots), "只剩預設位置");
+        }
+
         [Test]
         static void 從java命令列認遊戲()
         {
@@ -381,7 +419,7 @@ namespace SpicaUpdater.Tests
             var text = Report.Make(roots, new Settings { ListVersion = "v9", LastResult = "讀不到 " + p + "\\x" }, game);
             Check.True(text.IndexOf(p, StringComparison.OrdinalIgnoreCase) < 0 && text.IndexOf(p.Replace('\\', '/'), StringComparison.OrdinalIgnoreCase) < 0
                 && !text.Contains(p.Replace("\\", "\\\\")), "遮掉了");
-            foreach (var part in new[] { "更新器版本：1", "清單版本：v9", "啟動器：Prism", "遊戲名稱：Aden", "遊戲位置：" + g.Root, "最後一次結果：讀不到 <使用者>\\x", "第20行 <使用者>\\a <使用者>/b", "第69行" })
+            foreach (var part in new[] { "更新器版本：" + Config.Version, "清單版本：v9", "啟動器：Prism", "遊戲名稱：Aden", "遊戲位置：" + g.Root, "最後一次結果：讀不到 <使用者>\\x", "第20行 <使用者>\\a <使用者>/b", "第69行" })
                 Check.True(text.Contains(part), part);
             Check.True(!text.Contains("第19行"), "只留 50 行");
         }
