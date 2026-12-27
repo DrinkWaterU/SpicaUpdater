@@ -42,3 +42,17 @@ python publish.py rollback --channel stable --yes  # 發錯了，退回上一版
 - 測試清單：在自己電腦的 `%LOCALAPPDATA%\SpicaUpdater\settings.json` 把 `channel` 改成 `test`。
 - 發新版更新器：`src/Config.cs` 的 `Version` 加 1、重新建置，`source.yml` 寫 `updater: {version: 新的數字}`，`local.yml` 的 `updater_exe` 填 exe 位置，再發清單。
 - 改 `src/JarPatch.cs` 或 `publish/jar_patch.py` 要兩邊一起改：同樣的原版和小檔一定要組出一模一樣的 jar，`test/patch/` 會檢查。
+
+## 倉庫裡別人的東西
+
+[Releases](https://github.com/DrinkWaterU/SpicaUpdater/releases/tag/files) 只放授權准許轉發的模組。其他模組由玩家的電腦直接向 Modrinth 或官方網頁拿。
+
+| 模組 | 作者 | 授權 | 我們改了什麼 |
+|---|---|---|---|
+| CustomNPC Items 1.3.1 | Kriperinq、UrgedCrane，感謝 infdev | [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)，不能拿來賣 | 沒有改 |
+| Create: Escalated 1.2.1 | rbasamoyai | [MIT](licenses/MIT.txt) | 加繁體中文語言檔 |
+| Text Animator 2.5.4 | Snownee，感謝 Flechazo098、SettingDust | [Apache 2.0](licenses/Apache-2.0.txt) | 加繁體中文語言檔 |
+| Immersive Vehicles Render Fix | Smart Stream Labs | [MIT](licenses/MIT.txt) | 沒有改 |
+| WaterMedia YouTube Plugin 2.1.3-spica9 | SrRapero720，內含 NewPipe Team 的 NewPipeExtractor | [GPL 3.0](licenses/GPL-3.0.txt) | 斯碧卡修改版，原始碼是 Releases 裡的 `-source.zip` |
+
+作者不希望檔案放在這裡的話，請開 Issue，我們會拿掉。

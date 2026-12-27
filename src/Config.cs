@@ -6,7 +6,7 @@ namespace SpicaUpdater
 {
     static class Config
     {
-        public const string Repo = "OWNER/REPO";
+        public const string Repo = "DrinkWaterU/SpicaUpdater";
         public const int Version = 1; // 跟清單的 updater.version 比
         public const int CheckOk = 42; // 其他參數出什麼事都回 0，要用不一樣的數字才認得出來。舊版會認，不能改
 
