@@ -12,11 +12,11 @@ notes:
 - 離開影片畫框時，遊戲不會再當掉
 updater: null
 pack:
-  file: SPICA-pack-v18.zip
+  file: SPICA-pack-v19.zip
   desc: 學院專屬的物品與外觀圖案
-  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v18/SPICA-pack-v18.zip
-  sha256: b2dea4204141e7b5ab3196d2ef4458e4807450630e04562f7ea90fafbb32f3b0
-  size: 28157089
+  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v19/SPICA-pack-v19.zip
+  sha256: 3b0278e9a594573435c9f3561d0223db87d9e78d5250fb025dbbe2057c00b1d2
+  size: 28614107
 mods:
 - id: alltheleaks
   name: All The Leaks
