@@ -1,8 +1,8 @@
 {
  "format": 1,
- "version": "2026-12-27.5",
+ "version": "2026-12-27.7",
  "notes": [
-  "離開影片畫框時，遊戲不會再當掉"
+  "材質包 v20：新的跨年外觀；肩上坐著魔導生物時，頭飾不會再跟牠疊在一起"
  ],
  "mods": [
   {
@@ -1360,10 +1360,10 @@
   }
  ],
  "pack": {
-  "file": "SPICA-pack-v19.zip",
-  "sha256": "3b0278e9a594573435c9f3561d0223db87d9e78d5250fb025dbbe2057c00b1d2",
-  "size": 28614107,
-  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v19/SPICA-pack-v19.zip",
+  "file": "SPICA-pack-v20.zip",
+  "sha256": "5644049b103a43c17b9616ada285e483eb817ec9f7dc13eb0f207d8385ae6718",
+  "size": 30655939,
+  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v20/SPICA-pack-v20.zip",
   "desc": "學院專屬的物品與外觀圖案"
  },
  "updater": {
