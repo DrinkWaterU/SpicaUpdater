@@ -123,7 +123,10 @@ def _refresh(entry, jar, found):
         entry.setdefault("add", dict(rule["add"]))
     entry.setdefault("id", jar["id"])
     entry.setdefault("name", jar["name"])
-    entry.update(version=jar["version"], file=jar["file"], sha256=sha256, size=size)
+    # 同一個檔就留著來源檔裡的檔名：客戶端的可能是舊名字，或玩家看不懂的名字
+    if changed or not entry.get("file"):
+        entry["file"] = jar["file"]
+    entry.update(version=jar["version"], sha256=sha256, size=size)
     if sha1 in found:
         entry["url"] = found[sha1]
     elif changed:

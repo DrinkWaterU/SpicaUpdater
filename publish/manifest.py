@@ -443,7 +443,7 @@ def _check_folders(out, source, stable, client, server, ignored):
         if not jar:
             out.warnings.append(f"{entry['name']}：客戶端資料夾找不到，沒辦法檢查它需要什麼。")
             continue
-        if jar["file"] != entry["file"] or jar["version"] != entry.get("version") \
+        if jar["version"] != entry.get("version") \
                 or jar["path"].stat().st_size != entry.get("size"):
             out.warnings.append(f"{entry['name']}：客戶端資料夾的檔和來源檔不一樣，換過檔的話請先跑 init。")
         provided |= jar["provides"]
