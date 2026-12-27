@@ -4,7 +4,7 @@
 
 ## 玩家
 
-1. 下載 `SpicaUpdater.exe`，點兩下。Windows 如果說「已保護您的電腦」，按「其他資訊」再按「仍要執行」。
+1. 下載 [SpicaUpdater.exe](https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/SpicaUpdater.exe)，點兩下。Windows 如果說「已保護您的電腦」，按「其他資訊」再按「仍要執行」。
 2. 按「安裝」。
 3. 用 Prism 的人：以後照平常開遊戲。用 CurseForge 的人：以後要玩，先點桌面的「斯碧卡」。
 
@@ -40,6 +40,7 @@ python publish.py rollback --channel stable --yes  # 發錯了，退回上一版
 ```
 
 - 測試清單：在自己電腦的 `%LOCALAPPDATA%\SpicaUpdater\settings.json` 把 `channel` 改成 `test`。
+- 第一次安裝用的下載點是 Releases 裡的 `SpicaUpdater.exe`，發新版時也要換：`gh release upload files out/SpicaUpdater.exe --clobber`。
 - 發新版更新器：`src/Config.cs` 的 `Version` 加 1、重新建置，`source.yml` 寫 `updater: {version: 新的數字}`，`local.yml` 的 `updater_exe` 填 exe 位置，再發清單。
 - 改 `src/JarPatch.cs` 或 `publish/jar_patch.py` 要兩邊一起改：同樣的原版和小檔一定要組出一模一樣的 jar，`test/patch/` 會檢查。
 
