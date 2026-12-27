@@ -9,6 +9,7 @@
 # 頁面待確認: true 是從 jar 抄來的網址，確認是那個檔的官方下載頁後刪掉這行。
 # 允許手動: true 代表你決定新的必裝模組讓玩家自己抓。
 notes:
+- 材質包 v22：五個社團的頁面全部重畫，每個社團都有自己的房間
 - 材質包 v21：香料球與彈簧球芯的圖示，魔導生物追球時的愛心和香味
 - 新增樂器模組 Music Maker：可以演奏樂器、自己寫樂譜、跟朋友合奏
 - 伺服器也換上了，沒更新會連不進來
@@ -16,11 +17,11 @@ notes:
 updater:
   version: 2
 pack:
-  file: SPICA-pack-v21.zip
+  file: SPICA-pack-v22.zip
   desc: 學院專屬的物品與外觀圖案
-  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v21/SPICA-pack-v21.zip
-  sha256: fb0a48f5eee764eb968e9cb01a7ac96c533e26040a92c9f483fbf5d7aaceb449
-  size: 30670186
+  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v22/SPICA-pack-v22.zip
+  sha256: ff28f7851c56c9509139a86a9ed2ae53669c1424452d0c0742f5579eff0a9b97
+  size: 30717035
 mods:
 - id: alltheleaks
   name: All The Leaks
