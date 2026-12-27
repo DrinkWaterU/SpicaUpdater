@@ -208,6 +208,50 @@ namespace SpicaUpdater.Tests
             Check.Eq("Old", names(roots), "只剩預設位置");
         }
 
+        // XMCL 的遊戲資料放哪寫在 root 檔，從別處匯入的寫在 instances.json
+        public static void XmclGame(string dir, string name)
+        {
+            Directory.CreateDirectory(Path.Combine(dir, "mods"));
+            Make.Put(dir, "instance.json", Encoding.UTF8.GetBytes("{\"name\":\"" + name + "\",\"runtime\":{\"minecraft\":\"1.20.1\",\"forge\":\"47.4.28\"}}"));
+        }
+
+        [Test]
+        static void 找XMCL的遊戲()
+        {
+            var roots = Roots.Under(Sandbox.Dir());
+            var app = Path.Combine(roots.AppData, "xmcl");
+            var data = Path.Combine(Sandbox.Dir(), "D 槽", ".minecraftx");
+            Func<string> names = () => string.Join(",", GameFinder.Find(roots).Select(g => g.Name).OrderBy(n => n, StringComparer.Ordinal));
+
+            XmclGame(Path.Combine(data, "instances", "aden"), "斯碧卡 A");
+            Check.Eq("", names(), "沒有線索");
+            Make.Put(app, "root", Encoding.UTF8.GetBytes(data + "\r\n"));
+            Check.Eq("斯碧卡 A", names(), "root 檔");
+            Check.Eq(Game.Xmcl, GameFinder.Find(roots)[0].Kind, "種類");
+            Check.Eq(Path.Combine(data, "instances", "aden"), GameFinder.Find(roots)[0].Paths.Root, "遊戲就在那層");
+
+            // 匯入的：絕對路徑，或相對於 instances。同一個只算一次
+            var other = Path.Combine(Sandbox.Dir(), "匯入的");
+            XmclGame(other, "B");
+            var list = Io.Json().Serialize(new Dictionary<string, object> { { "selectedInstance", "aden" }, { "instances", new[] { "aden", other.Replace('\\', '/'), Path.Combine(data, "不見了") } } });
+            Make.Put(data, "instances.json", Encoding.UTF8.GetBytes(list));
+            Check.Eq("B,斯碧卡 A", names(), "舊版的清單在遊戲資料那邊");
+            File.Delete(Path.Combine(data, "instances.json"));
+            Make.Put(app, "instances.json", Encoding.UTF8.GetBytes(list));
+            Check.Eq("B,斯碧卡 A", names(), "新版的清單在 AppData");
+            foreach (var bad in new[] { "{", "[]", "{\"instances\":5}", "{\"instances\":[1,null,\"a|b<\"]}" })
+            {
+                Make.Put(app, "instances.json", Encoding.UTF8.GetBytes(bad));
+                Check.Eq("斯碧卡 A", names(), bad);
+            }
+
+            // 沒有 root 檔就是放在 AppData；商店版的 AppData 在另一個地方
+            File.Delete(Path.Combine(app, "root"));
+            XmclGame(Path.Combine(app, "instances", "c"), "C");
+            XmclGame(Path.Combine(roots.LocalAppData, "Packages", "XMCL_abc", "LocalCache", "Roaming", "xmcl", "instances", "d"), "D");
+            Check.Eq("C,D", names(), "預設位置和商店版");
+        }
+
         [Test]
         static void 從java命令列認遊戲()
         {
@@ -219,7 +263,15 @@ namespace SpicaUpdater.Tests
             Directory.CreateDirectory(Path.Combine(prism, "minecraft", "mods"));
 
             var g = GameFinder.FromRunningJava(new[] { "java -jar server.jar nogui", "\"C:\\java\\javaw.exe\" -Xmx4G cpw.mods.Main --gameDir \"" + curse + "\" --version 1" });
-            Check.Eq(Game.CurseForge, g.Kind, "gameDir");
+            Check.Eq(Game.Other, g.Kind, "認不出是哪個啟動器");
+            Make.Put(curse, "minecraftinstance.json", Encoding.UTF8.GetBytes("{}"));
+            Check.Eq(Game.CurseForge, GameFinder.FromRunningJava(new[] { "javaw --gameDir \"" + curse + "\"" }).Kind, "CurseForge");
+            var x = Path.Combine(dir, "x m c l");
+            XmclGame(x, "名");
+            var found = GameFinder.FromRunningJava(new[] { "javaw --gameDir \"" + x.Replace('\\', '/') + "\" --assetsDir a" });
+            Check.True(found.Kind == Game.Xmcl && found.Name == "名" && found.Paths.Root == x, "XMCL 給的是斜線");
+            Make.Put(x, "instance.json", Encoding.UTF8.GetBytes("{\"launcher\":{\"name\":\"a\"}}"));
+            Check.Eq(Game.Other, GameFinder.FromRunningJava(new[] { "javaw --gameDir \"" + x + "\"" }).Kind, "ATLauncher 也有 instance.json");
             Check.Eq(curse, g.Paths.Root, "位置");
             g = GameFinder.FromRunningJava(new[] { "javaw \"-Djava.library.path=" + prism.Replace('\\', '/') + "/natives\" -cp a;NewLaunch.jar org.prismlauncher.EntryPoint" });
             Check.Eq(Game.Prism, g.Kind, "natives");

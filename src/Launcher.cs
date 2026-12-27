@@ -30,7 +30,15 @@ namespace SpicaUpdater
                         .FirstOrDefault(t => t != null && t.EndsWith(PrismExe, StringComparison.OrdinalIgnoreCase) && File.Exists(t));
                 return exe == null ? null : new ProcessStartInfo(exe, "--launch " + App.Quote(game.Id)) { WorkingDirectory = Path.GetDirectoryName(exe) };
             }
-            var link = Links(roots, "CurseForge").FirstOrDefault();
+            if (game.Kind == Game.Xmcl)
+            {
+                // XMCL 每次開都會登記 xmcl:// 要用哪支程式打開；它是解壓縮就能用的，開始選單不一定有
+                var exe = string.IsNullOrWhiteSpace(roots.XmclCommand) ? null : GameFinder.Split(roots.XmclCommand).FirstOrDefault();
+                if (exe != null && exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && File.Exists(exe))
+                    return new ProcessStartInfo(exe) { WorkingDirectory = Path.GetDirectoryName(exe) };
+            }
+            var name = game.Kind == Game.CurseForge ? "CurseForge" : game.Kind == Game.Xmcl ? "X Minecraft Launcher" : null;
+            var link = name == null ? null : Links(roots, name).FirstOrDefault();
             return link == null ? null : new ProcessStartInfo(link);
         }
 

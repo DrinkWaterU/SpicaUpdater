@@ -51,7 +51,8 @@ namespace SpicaUpdater
         public const string Done = "好了！";
         public const string PlayAsUsual = "照平常開遊戲";
         public const string StartPlay = "開始玩";
-        public const string PressPlay = "再按 {0} 的 Play";
+        public const string PressPlay = "再按 {0} 的 Play";       // CurseForge
+        public const string PressLaunch = "再按 {0} 的「啟動」"; // XMCL
         public const string Removed = "已經移除";
         public const string RemovedBody = "你的模組和備份都還在";
 

@@ -59,7 +59,7 @@ namespace SpicaUpdater
 
         List<Game> Look()
         {
-            foreach (var dir in GameFinder.CurseForgeInstances(roots)) Looked("curseforge｜" + dir + "｜" + (Directory.Exists(dir) ? "有這個資料夾" : "沒有這個資料夾"));
+            foreach (var p in GameFinder.Places(roots)) Looked(p.Key + "｜" + p.Value + "｜" + (Directory.Exists(p.Value) ? "有這個資料夾" : "沒有這個資料夾"));
             return GameFinder.Find(roots);
         }
 
@@ -110,7 +110,7 @@ namespace SpicaUpdater
             {
                 var pressed = ui.Ask(Screens.PickGame(games.Select(g => new GameChoice
                 {
-                    Name = g.Name, Launcher = g.Kind == Game.Prism ? "Prism" : "CurseForge", Key = g.Paths.Root, LastPlayed = g.LastPlayed
+                    Name = g.Name, Launcher = g.Launcher, Key = g.Paths.Root, LastPlayed = g.LastPlayed
                 }).ToList()));
                 var picked = games.FirstOrDefault(g => g.Paths.Root == pressed);
                 if (picked != null) return picked;
@@ -201,7 +201,7 @@ namespace SpicaUpdater
             var quit = Busy(Text.Updating);
             if (RunUpdate(engine, "install", quit.Token)) return;
 
-            var done = !s.Hooked ? Screens.DoneShortcut(game.Kind == Game.CurseForge ? game.Name : null, Path.GetFileNameWithoutExtension(PlayLink()))
+            var done = !s.Hooked ? Screens.DoneShortcut(game.Kind == Game.CurseForge ? string.Format(Text.PressPlay, game.Name) : game.Kind == Game.Xmcl ? string.Format(Text.PressLaunch, game.Name) : null, Path.GetFileNameWithoutExtension(PlayLink()))
                 : Launcher.Find(roots, game, s.PrismExe) != null ? Screens.DonePrism() : Screens.DoneNoLauncher();
             var pressed = ui.Ask(done);
             ui.Close();

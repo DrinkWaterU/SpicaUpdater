@@ -18,7 +18,7 @@ namespace SpicaUpdater
             Action<string, object> add = (name, value) => text.Append(name).Append('：').Append(value ?? "不知道").Append("\r\n");
             add("更新器版本", Config.Version);
             add("清單版本", s.ListVersion);
-            add("啟動器", game == null ? null : game.Kind == Game.Prism ? "Prism" : "CurseForge");
+            add("啟動器", game == null ? null : game.Launcher);
             add("遊戲名稱", game == null ? null : game.Name);
             add("遊戲位置", game == null ? null : game.Paths.Root);
             add("最後一次結果", s.LastResult);

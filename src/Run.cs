@@ -214,7 +214,9 @@ namespace SpicaUpdater
         static Game FromSettings(Settings s)
         {
             if (string.IsNullOrEmpty(s.GameRoot)) return null;
-            return new Game { Kind = s.Kind, Id = s.GameId, Name = s.GameName, InstanceDir = s.InstanceDir, Paths = new GamePaths(s.GameRoot) };
+            // 第 1 版把 Prism 以外的都記成 CurseForge，重新認一次
+            var kind = s.Kind == Game.Prism ? s.Kind : GameFinder.KindOf(s.GameRoot, s.Kind);
+            return new Game { Kind = kind, Id = s.GameId, Name = s.GameName, InstanceDir = s.InstanceDir, Paths = new GamePaths(s.GameRoot) };
         }
 
         static bool Same(string a, string b)

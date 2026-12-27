@@ -25,7 +25,8 @@ namespace SpicaUpdater
 
         public string UserProfile, AppData, LocalAppData, Desktop, Downloads, StartMenu, CommonStartMenu, ProgramFiles, ProgramFilesX86;
 
-        public string CurseForgeSetting; // CurseForge 在登錄檔記的位置，沒有就是 null
+        // 登錄檔裡記的：CurseForge 的遊戲位置、打開 XMCL 的指令。沒有就是 null
+        public string CurseForgeSetting, XmclCommand;
 
         public string Home { get { return Path.Combine(LocalAppData, HomeName); } }
 
@@ -41,9 +42,9 @@ namespace SpicaUpdater
             finally { Marshal.FreeCoTaskMem(text); }
         }
 
-        static string RealCurseForge()
+        static string Setting(string key, string name)
         {
-            try { return Registry.GetValue(@"HKEY_CURRENT_USER\Software\Overwolf\CurseForge", "minecraft_root", null) as string; }
+            try { return Registry.GetValue(key, name, null) as string; }
             catch (SecurityException) { return null; }
             catch (IOException) { return null; }
         }
@@ -58,7 +59,8 @@ namespace SpicaUpdater
                 LocalAppData = at(Environment.SpecialFolder.LocalApplicationData),
                 Desktop = at(Environment.SpecialFolder.DesktopDirectory),
                 Downloads = RealDownloads(),
-                CurseForgeSetting = RealCurseForge(),
+                CurseForgeSetting = Setting(@"HKEY_CURRENT_USER\Software\Overwolf\CurseForge", "minecraft_root"),
+                XmclCommand = Setting(@"HKEY_CLASSES_ROOT\xmcl\shell\open\command", ""),
                 StartMenu = at(Environment.SpecialFolder.StartMenu),
                 CommonStartMenu = at(Environment.SpecialFolder.CommonStartMenu),
                 ProgramFiles = at(Environment.SpecialFolder.ProgramFiles),

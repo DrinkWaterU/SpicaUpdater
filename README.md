@@ -1,16 +1,16 @@
 # 斯碧卡更新器
 
-開 Minecraft 之前自動把斯碧卡的模組和 SPICA 材質包更新好。給 Windows 上的 Prism Launcher 和 CurseForge 用。
+開 Minecraft 之前自動把斯碧卡的模組和 SPICA 材質包更新好。給 Windows 上的 Prism Launcher、CurseForge 和 XMCL 用，其他啟動器也能更新。
 
 ## 玩家
 
 1. 下載 [SpicaUpdater.exe](https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/SpicaUpdater.exe)，點兩下。Windows 如果說「已保護您的電腦」，按「其他資訊」再按「仍要執行」。
 2. 按「安裝」。
-3. 用 Prism 的人：以後照平常開遊戲。用 CurseForge 的人：以後要玩，先點桌面的「斯碧卡」。
+3. 用 Prism 的人：以後照平常開遊戲。用其他啟動器的人：以後要玩，先點桌面的「斯碧卡」。找不到遊戲時，照畫面說的把遊戲打開，它會自己找到。
 
 - 你自己裝的模組和存檔都不會動。換掉的舊模組放在遊戲資料夾的 `.spica-updater\backup`。
 - 更新不成功時遊戲照樣能開，只是可能進不了伺服器。
-- 不想用了：點桌面的「斯碧卡更新」（CurseForge 是打開更新器後按「進階」），最下面有「完全移除」。
+- 不想用了：點桌面的「斯碧卡更新」（Prism 以外是打開更新器後按「進階」），最下面有「完全移除」。
 
 ## 它會寫哪些地方
 

@@ -349,9 +349,59 @@ namespace SpicaUpdater.Tests
                 });
                 Shortcut.Create(Path.Combine(pc.Roots.StartMenu, "CurseForge.lnk"), pc.PrismExe, "");
                 pc.Run("");
-                Check.Eq(Text.FindGame + "," + Text.CloseGame + "," + Text.InstallTitle + "," + Done(Text.ShortcutCurseForge),
+                Check.Eq(Text.FindGame + "," + Text.CloseGame + "," + Text.InstallTitle + "," + Done(Text.ShortcutCurseForge) + "," + Text.Done,
                     string.Join(",", pc.Ui.Asked.Select(s => s.Title)), "畫面順序");
+                Check.True(pc.Machine.Started.Count == 0 && pc.Ui.Asked[3].Under == null, "不知道是哪個啟動器，不亂開別的");
                 Check.Eq(custom, pc.Settings.GameRoot, "裝到找到的那個");
+            }
+        }
+
+        static void Cmd(string line)
+        {
+            using (var p = Process.Start(new ProcessStartInfo("cmd.exe", "/d /c \"" + line + "\"") { UseShellExecute = false, CreateNoWindow = true })) p.WaitForExit();
+        }
+
+        // XMCL 的模組是跟共用庫同一份內容的硬連結，材質包資料夾可以整個連到共用的
+        [Test]
+        static void XMCL_換檔不弄壞共用的模組_捷徑打開XMCL()
+        {
+            using (var pc = new Pc())
+            {
+                var data = Path.Combine(pc.Roots.UserProfile, ".minecraftx");
+                var game = Path.Combine(data, "instances", "aden");
+                SystemTests.XmclGame(game, "斯碧卡");
+                Make.Put(Path.Combine(pc.Roots.AppData, "xmcl"), "root", Encoding.UTF8.GetBytes(data));
+                pc.CurseForge(game);
+                var shared = Path.Combine(data, "mods", "alpha-1.jar");
+                Directory.CreateDirectory(Path.GetDirectoryName(shared));
+                File.Move(Path.Combine(game, "mods", "alpha-1.jar"), shared);
+                Cmd("mklink /H \"" + Path.Combine(game, "mods", "alpha-1.jar") + "\" \"" + shared + "\"");
+                Check.True(File.Exists(Path.Combine(game, "mods", "alpha-1.jar")), "連結建好了");
+                var packs = Path.Combine(data, "resourcepacks");
+                Make.Put(packs, "SPICA-pack-v1.zip", Pc.Old);
+                Cmd("mklink /J \"" + Path.Combine(game, "resourcepacks") + "\" \"" + packs + "\"");
+                var pack = Make.Jar("pack", "2");
+                pc.Server.Serve("pack-2.zip", pack);
+                pc.List.WithPack("SPICA-pack-v2.zip", pack, pc.Server.Url("pack-2.zip"));
+
+                var exe = Make.Put(Path.Combine(pc.Roots.UserProfile, "我的程式"), "X Minecraft Launcher.exe", new byte[] { 1 });
+                pc.Roots.XmclCommand = "\"" + exe + "\" \"%1\"";
+                pc.Run("");
+                Check.True(Pc.Updated(game), "更新好了：" + pc.App.ReportText());
+                Check.True(File.ReadAllBytes(shared).SequenceEqual(Pc.Old), "共用的那份沒變");
+                Check.True(File.Exists(Path.Combine(packs, "SPICA-pack-v2.zip")) && !File.Exists(Path.Combine(packs, "SPICA-pack-v1.zip")), "材質包換好了");
+                var done = pc.Ui.Asked.Last();
+                Check.True(done.Title == Done(Text.ShortcutCurseForge) && done.Under == string.Format(Text.PressLaunch, "斯碧卡"), "提示：" + done.Under);
+                Check.Eq(exe, pc.Machine.Started.Single().FileName, "打開 XMCL");
+                Check.True(!pc.Settings.Hooked && pc.Settings.Kind == Game.Xmcl, "用捷徑");
+
+                // 第 1 版把它當成 CurseForge 記下來的，之後點捷徑也要開對
+                var s = pc.Settings;
+                s.Kind = Game.CurseForge;
+                s.Save(pc.Roots.Home);
+                pc.Run("play", true);
+                Check.Eq(exe, pc.Machine.Started.Last().FileName, "舊設定");
+                Check.Eq(2, pc.Machine.Started.Count, "開了兩次");
             }
         }
 

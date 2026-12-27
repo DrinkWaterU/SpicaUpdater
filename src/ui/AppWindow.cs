@@ -12,7 +12,7 @@ namespace SpicaUpdater
     // 挑遊戲畫面的一列
     class GameChoice
     {
-        public string Name, Launcher, Key; // Launcher 是 "Prism" 或 "CurseForge"
+        public string Name, Launcher, Key; // Launcher 是啟動器的名字
         public DateTime LastPlayed;
     }
 

@@ -76,8 +76,8 @@ namespace SpicaUpdater
             shot("14-problem", Screens.Problem());
             Main(dir, "15-problem-copied", scale, Screens.Problem(), true);
             shot("16-done-prism", Screens.DonePrism());
-            shot("17-done-curseforge", Screens.DoneShortcut("Aden", Text.ShortcutCurseForge));
-            shot("18-done-curseforge-longname", Screens.DoneShortcut(LongName, Text.ShortcutTaken));
+            shot("17-done-curseforge", Screens.DoneShortcut(string.Format(Text.PressPlay, "Aden"), Text.ShortcutCurseForge));
+            shot("18-done-curseforge-longname", Screens.DoneShortcut(string.Format(Text.PressPlay, LongName), Text.ShortcutTaken));
             shot("19-done-no-launcher", Screens.DoneNoLauncher());
             shot("20-removed", Screens.Removed());
 

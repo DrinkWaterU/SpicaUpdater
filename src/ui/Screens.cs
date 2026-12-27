@@ -68,13 +68,13 @@ namespace SpicaUpdater
 
         public static Screen DonePrism() { return new Screen { Title = Text.DonePrism, Button = Text.StartPlay }; }
 
-        // gameName 只有 CurseForge 要給（提示再按哪一個的 Play）
-        public static Screen DoneShortcut(string gameName, string shortcut)
+        // next：打開啟動器之後還要按什麼，沒有就是 null
+        public static Screen DoneShortcut(string next, string shortcut)
         {
             return new Screen
             {
                 Title = string.Format(Text.DoneShortcut, shortcut), Button = Text.StartPlay,
-                Under = gameName == null ? null : string.Format(Text.PressPlay, gameName)
+                Under = next
             };
         }
 
