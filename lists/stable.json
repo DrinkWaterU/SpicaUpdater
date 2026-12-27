@@ -1,6 +1,6 @@
 {
  "format": 1,
- "version": "2026-12-27.3",
+ "version": "2026-12-27.5",
  "notes": [
   "離開影片畫框時，遊戲不會再當掉"
  ],
@@ -1365,5 +1365,11 @@
   "size": 28614107,
   "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v19/SPICA-pack-v19.zip",
   "desc": "學院專屬的物品與外觀圖案"
+ },
+ "updater": {
+  "version": 2,
+  "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/6a468aba070324e2e45bc7b4568f1dc9fc96e0963a4b13b8b9aec0e046c87743.exe",
+  "sha256": "6a468aba070324e2e45bc7b4568f1dc9fc96e0963a4b13b8b9aec0e046c87743",
+  "size": 318976
  }
 }
