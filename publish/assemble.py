@@ -25,6 +25,8 @@ BASES = {
                     "add": {"assets/mcwholidays/lang/zh_tw.json": "mcwholidays/zh_tw.json"}},
     "securitycraft": {"project": "security-craft", "version": "v1.10.2.1",
                       "add": {"assets/securitycraft/lang/zh_tw.json": "securitycraft/zh_tw.json"}},
+    "xercamusic": {"project": "music-maker-mod", "version": "1.20.1-1.2.0",
+                   "add": {"assets/xercamusic/lang/zh_tw.json": "xercamusic/zh_tw.json"}},
     # 官方版帶的 com/eliotlash 會和別的模組撞套件，遊戲開不起來
     "pokebike": {"project": "pokebike", "version": "4.1", "drop": ["com/eliotlash/"],
                  "add": {"META-INF/mods.toml": "patch/pokebike/mods.toml",
