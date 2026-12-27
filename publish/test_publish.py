@@ -286,6 +286,7 @@ class InitTest(Base):
             self.assertLessEqual(len(option["desc"]), 25, option["desc"])
 
     def test_file_name_kept_until_content_changes(self):
+        self.both("core.jar", "core")
         make_jar(self.client, "old-name.jar", "academyoutfit", "1.0")
         self.init()
         self.edit(lambda s: s["options"][0]["main"].update(file="outfit-1.0.jar"))
