@@ -1,7 +1,9 @@
 {
  "format": 1,
- "version": "2026-12-27.7",
+ "version": "2026-12-27.9",
  "notes": [
+  "新增樂器模組 Music Maker：可以演奏樂器、自己寫樂譜、跟朋友合奏",
+  "伺服器也換上了，沒更新會連不進來",
   "材質包 v20：新的跨年外觀；肩上坐著魔導生物時，頭飾不會再跟牠疊在一起"
  ],
  "mods": [
@@ -1231,6 +1233,27 @@
    "sha256": "17db6b3e94f52d25426684663e1e1846823cbb7907f1c365ac329e5bc7bfaf2c",
    "size": 5825402,
    "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/Wrlqaul6/worldedit-mod-7.2.15.jar"
+  },
+  {
+   "id": "xercamusic",
+   "name": "Music Maker",
+   "file": "xercamusic-1.20.1-1.2.0.jar",
+   "sha256": "1e88c7429f7e44f3c72e370f96cae4437a843b8b4f74975e4daccf631f3c8aeb",
+   "size": 9763550,
+   "base": {
+    "file": "xercamusic-1.20.1-1.2.0.jar",
+    "sha256": "fc3c8530877760a582e678f3b752bc43d5b30ac174ecb592fcb09b985a7cd2bb",
+    "size": 9757379,
+    "url": "https://cdn.modrinth.com/data/qQpWCN75/versions/M6dVu5fY/xercamusic-1.20.1-1.2.0.jar"
+   },
+   "add": [
+    {
+     "path": "assets/xercamusic/lang/zh_tw.json",
+     "sha256": "0da0ec42f7232c44e2d945eabc0476586f4c3c6ba9a93145207f54093c94320a",
+     "size": 6029,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/0da0ec42f723-zh_tw.json"
+    }
+   ]
   },
   {
    "id": "xercapaint",
