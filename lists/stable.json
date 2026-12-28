@@ -1,7 +1,8 @@
 {
  "format": 1,
- "version": "2026-12-28.12",
+ "version": "2026-12-28.14",
  "notes": [
+  "裝備外觀 1.0.1：修正附近沒有機器，卻突然聽到很大聲的齒輪聲（有勾選「裝備外觀」的人才會更新）",
   "材質包 v26：加入之後會用到的選單圖、桌椅模型和特效圖",
   "材質包 v25：加入之後會用到的選單圖",
   "材質包 v24：加入之後會用到的特效圖",
@@ -1302,10 +1303,10 @@
    "main": {
     "id": "academyoutfit",
     "name": "裝備外觀",
-    "file": "academyoutfit-forge-1.20.1-1.0.0.jar",
-    "sha256": "2daf8fb84ebcbe61b2de1d14d6b21d0ddd5bdf54496310cd68755016529da1ea",
-    "size": 23927,
-    "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/2daf8fb84ebcbe61b2de1d14d6b21d0ddd5bdf54496310cd68755016529da1ea.jar"
+    "file": "academyoutfit-forge-1.20.1-1.0.1.jar",
+    "sha256": "32346895ef60a880b1301faa00ca79245f3ca4fa64a8ef0fa4390dc14f70b723",
+    "size": 25098,
+    "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/32346895ef60a880b1301faa00ca79245f3ca4fa64a8ef0fa4390dc14f70b723.jar"
    },
    "needs": []
   },
