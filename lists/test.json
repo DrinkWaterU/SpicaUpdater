@@ -1,7 +1,8 @@
 {
  "format": 1,
- "version": "2026-12-28.7",
+ "version": "2026-12-28.9",
  "notes": [
+  "材質包 v25：加入之後會用到的選單圖",
   "材質包 v24：加入之後會用到的特效圖",
   "材質包 v23：選單補上缺的字，加入之後會用到的選單圖",
   "材質包 v22：五個社團的頁面全部重畫，每個社團都有自己的房間",
@@ -1387,10 +1388,10 @@
   }
  ],
  "pack": {
-  "file": "SPICA-pack-v24.zip",
-  "sha256": "392d5cc5e6057cfe3d275dc5861c7921c1679c212213753d7573290a2b9ce97a",
-  "size": 30785551,
-  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v24/SPICA-pack-v24.zip",
+  "file": "SPICA-pack-v25.zip",
+  "sha256": "d47d5666a0c8802645332ef84363d9c999ea34d49a534ba5702a15c034ec7cda",
+  "size": 30877527,
+  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v25/SPICA-pack-v25.zip",
   "desc": "學院專屬的物品與外觀圖案"
  },
  "updater": {
