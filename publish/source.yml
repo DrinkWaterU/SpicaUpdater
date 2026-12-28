@@ -10,6 +10,7 @@
 # 允許手動: true 代表你決定新的必裝模組讓玩家自己抓。
 notes:
 - 裝備外觀 1.0.1：修正附近沒有機器，卻突然聽到很大聲的齒輪聲（有勾選「裝備外觀」的人才會更新）
+- 材質包 v27：特羅里特制服的披布換了顏色，不會再跟褲子混在一起；飛行社、占卜結社的社員章換了新的圖
 - 材質包 v26：加入之後會用到的選單圖、桌椅模型和特效圖
 - 材質包 v25：加入之後會用到的選單圖
 - 材質包 v24：加入之後會用到的特效圖
@@ -22,11 +23,11 @@ notes:
 updater:
   version: 2
 pack:
-  file: SPICA-pack-v26.zip
+  file: SPICA-pack-v27.zip
   desc: 學院專屬的物品與外觀圖案
-  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v26/SPICA-pack-v26.zip
-  sha256: bfe1d6d3dd260ef5d989b5f8993ce2cf1eb847cea4f87cdd717be4081597e816
-  size: 30996702
+  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v27/SPICA-pack-v27.zip
+  sha256: b27f2cb610a63d80583633ced9c3b24889aa6c5ac4afd416684b8520d499e18d
+  size: 31088256
 mods:
 - id: alltheleaks
   name: All The Leaks
