@@ -1,7 +1,8 @@
 {
  "format": 1,
- "version": "2026-12-28.10",
+ "version": "2026-12-28.12",
  "notes": [
+  "材質包 v26：加入之後會用到的選單圖、桌椅模型和特效圖",
   "材質包 v25：加入之後會用到的選單圖",
   "材質包 v24：加入之後會用到的特效圖",
   "材質包 v23：選單補上缺的字，加入之後會用到的選單圖",
@@ -1388,10 +1389,10 @@
   }
  ],
  "pack": {
-  "file": "SPICA-pack-v25.zip",
-  "sha256": "d47d5666a0c8802645332ef84363d9c999ea34d49a534ba5702a15c034ec7cda",
-  "size": 30877527,
-  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v25/SPICA-pack-v25.zip",
+  "file": "SPICA-pack-v26.zip",
+  "sha256": "bfe1d6d3dd260ef5d989b5f8993ce2cf1eb847cea4f87cdd717be4081597e816",
+  "size": 30996702,
+  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v26/SPICA-pack-v26.zip",
   "desc": "學院專屬的物品與外觀圖案"
  },
  "updater": {
