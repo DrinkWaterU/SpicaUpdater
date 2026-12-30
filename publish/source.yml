@@ -9,6 +9,7 @@
 # 頁面待確認: true 是從 jar 抄來的網址，確認是那個檔的官方下載頁後刪掉這行。
 # 允許手動: true 代表你決定新的必裝模組讓玩家自己抓。
 notes:
+- 材質包 v31：修正有裝 Flerovium 的人，離怪物和機器遠一點就會看到牠們缺上面和側面
 - 材質包 v30：訓練課程「備戰」的訓練機、清潔機和回收陣有了自己的樣子
 - 材質包 v29：訓練課程「一網打盡」的兩種史萊姆有了自己的樣子
 - 材質包 v28：新社團卡牌社「Draw」的卡片、卡包、社團教室、卡冊和牌桌
@@ -26,11 +27,11 @@ notes:
 updater:
   version: 2
 pack:
-  file: SPICA-pack-v30.zip
+  file: SPICA-pack-v31.zip
   desc: 學院專屬的物品與外觀圖案
-  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v30/SPICA-pack-v30.zip
-  sha256: dbc680f47709d97c8fdc1b9440b2283cadbb2235c151d953c87c8eb9720be052
-  size: 33339778
+  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v31/SPICA-pack-v31.zip
+  sha256: ff78de00097b5cca4933c4149520a96cb00127efdd356e7fadddc6c71203bc42
+  size: 33367966
 mods:
 - id: alltheleaks
   name: All The Leaks
