@@ -1,7 +1,8 @@
 {
  "format": 1,
- "version": "2026-12-30.1",
+ "version": "2026-12-30.2",
  "notes": [
+  "材質包 v30：訓練課程「備戰」的訓練機、清潔機和回收陣有了自己的樣子",
   "材質包 v29：訓練課程「一網打盡」的兩種史萊姆有了自己的樣子",
   "材質包 v28：新社團卡牌社「Draw」的卡片、卡包、社團教室、卡冊和牌桌",
   "裝備外觀 1.0.1：修正附近沒有機器，卻突然聽到很大聲的齒輪聲（有勾選「裝備外觀」的人才會更新）",
@@ -1393,10 +1394,10 @@
   }
  ],
  "pack": {
-  "file": "SPICA-pack-v29.zip",
-  "sha256": "e84c24bfdc51c13843846adfc721aaaf341d68bda91b4028b2a6e1e36a8687ae",
-  "size": 33219545,
-  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v29/SPICA-pack-v29.zip",
+  "file": "SPICA-pack-v30.zip",
+  "sha256": "dbc680f47709d97c8fdc1b9440b2283cadbb2235c151d953c87c8eb9720be052",
+  "size": 33339778,
+  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v30/SPICA-pack-v30.zip",
   "desc": "學院專屬的物品與外觀圖案"
  },
  "updater": {
