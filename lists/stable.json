@@ -1,7 +1,10 @@
 {
  "format": 1,
- "version": "2026-12-29.4",
+ "version": "2026-12-30.4",
  "notes": [
+  "材質包 v31：修正有裝 Flerovium 的人，離怪物和機器遠一點就會看到牠們缺上面和側面",
+  "材質包 v30：訓練課程「備戰」的訓練機、清潔機和回收陣有了自己的樣子",
+  "材質包 v29：訓練課程「一網打盡」的兩種史萊姆有了自己的樣子",
   "材質包 v28：新社團卡牌社「Draw」的卡片、卡包、社團教室、卡冊和牌桌",
   "裝備外觀 1.0.1：修正附近沒有機器，卻突然聽到很大聲的齒輪聲（有勾選「裝備外觀」的人才會更新）",
   "材質包 v27：特羅里特制服的披布換了顏色，不會再跟褲子混在一起；飛行社、占卜結社的社員章換了新的圖",
@@ -1392,10 +1395,10 @@
   }
  ],
  "pack": {
-  "file": "SPICA-pack-v28.zip",
-  "sha256": "bd48d0aa263e8bd940bef5dad37a576dfe6d430995c0d2caa2f38198f408b198",
-  "size": 33198311,
-  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v28/SPICA-pack-v28.zip",
+  "file": "SPICA-pack-v31.zip",
+  "sha256": "ff78de00097b5cca4933c4149520a96cb00127efdd356e7fadddc6c71203bc42",
+  "size": 33367966,
+  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v31/SPICA-pack-v31.zip",
   "desc": "學院專屬的物品與外觀圖案"
  },
  "updater": {
