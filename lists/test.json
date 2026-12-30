@@ -1,7 +1,8 @@
 {
  "format": 1,
- "version": "2026-12-29.3",
+ "version": "2026-12-30.1",
  "notes": [
+  "材質包 v29：訓練課程「一網打盡」的兩種史萊姆有了自己的樣子",
   "材質包 v28：新社團卡牌社「Draw」的卡片、卡包、社團教室、卡冊和牌桌",
   "裝備外觀 1.0.1：修正附近沒有機器，卻突然聽到很大聲的齒輪聲（有勾選「裝備外觀」的人才會更新）",
   "材質包 v27：特羅里特制服的披布換了顏色，不會再跟褲子混在一起；飛行社、占卜結社的社員章換了新的圖",
@@ -1392,10 +1393,10 @@
   }
  ],
  "pack": {
-  "file": "SPICA-pack-v28.zip",
-  "sha256": "bd48d0aa263e8bd940bef5dad37a576dfe6d430995c0d2caa2f38198f408b198",
-  "size": 33198311,
-  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v28/SPICA-pack-v28.zip",
+  "file": "SPICA-pack-v29.zip",
+  "sha256": "e84c24bfdc51c13843846adfc721aaaf341d68bda91b4028b2a6e1e36a8687ae",
+  "size": 33219545,
+  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v29/SPICA-pack-v29.zip",
   "desc": "學院專屬的物品與外觀圖案"
  },
  "updater": {
