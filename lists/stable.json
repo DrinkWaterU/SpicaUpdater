@@ -1,7 +1,8 @@
 {
  "format": 1,
- "version": "2026-12-31.2",
+ "version": "2026-12-31.4",
  "notes": [
+  "材質包 v33：新版斯碧卡週報與店鋪全套介面，並將 47 項料理名稱改為台灣用語",
   "材質包 v32：店鋪「員工」頁和選人頁，六位員工有了自己的頭像",
   "材質包 v31：修正有裝 Flerovium 的人，離怪物和機器遠一點就會看到牠們缺上面和側面",
   "材質包 v30：訓練課程「備戰」的訓練機、清潔機和回收陣有了自己的樣子",
@@ -1396,10 +1397,10 @@
   }
  ],
  "pack": {
-  "file": "SPICA-pack-v32.zip",
-  "sha256": "558e02e9aacef434d4e104bffb36f6bb5085b30a556f8e5313746bebf1c2cd25",
-  "size": 33372685,
-  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v32/SPICA-pack-v32.zip",
+  "file": "SPICA-pack-v33.zip",
+  "sha256": "11a82a29c8fc2c48c681ff21ea84785e01479e98efa7fd1de454dd7daadc3dce",
+  "size": 33304562,
+  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v33/SPICA-pack-v33.zip",
   "desc": "學院專屬的物品與外觀圖案"
  },
  "updater": {
