@@ -1,9 +1,9 @@
 {
  "format": 1,
- "version": "2027-01-01.3",
+ "version": "2027-01-01.4",
  "notes": [
   "材質包 v36：新版星願紫金風格的外觀衣櫃與寵物外觀介面",
-  "裝備外觀 1.1.0：新增星屑染色工坊，可為外觀自由三區調色與即時預覽（有勾選「裝備外觀」的人才會更新）",
+  "裝備外觀 1.1.1：新增星屑染色工坊，可為外觀自由三區調色與即時預覽（有勾選「裝備外觀」的人才會更新）",
   "材質包 v35：星火冶煉社「文曲、巨門」與星座特效，以及工坊與冶煉社新版選單",
   "材質包 v34：新版斯碧卡週報與店鋪全套介面，並將 47 項料理名稱改為台灣用語",
   "材質包 v32：店鋪「員工」頁和選人頁，六位員工有了自己的頭像",
@@ -1313,10 +1313,10 @@
    "main": {
     "id": "academyoutfit",
     "name": "裝備外觀",
-    "file": "academyoutfit-forge-1.20.1-1.1.0.jar",
-    "sha256": "2392ccfc669b9da66f84b8dc785e4cf8ceffc0132e2a79a9a4c9f11caf7388f8",
-    "size": 75508,
-    "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/2392ccfc669b9da66f84b8dc785e4cf8ceffc0132e2a79a9a4c9f11caf7388f8.jar"
+    "file": "academyoutfit-forge-1.20.1-1.1.1.jar",
+    "sha256": "63d086ebb69a495a89c60dadb8546c3a30cc46d405c33597624e5b9f3a834467",
+    "size": 80394,
+    "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/63d086ebb69a495a89c60dadb8546c3a30cc46d405c33597624e5b9f3a834467.jar"
    },
    "needs": []
   },
