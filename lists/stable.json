@@ -1,7 +1,8 @@
 {
  "format": 1,
- "version": "2027-01-01.6",
+ "version": "2027-01-02.2",
  "notes": [
+  "裝備外觀 1.1.3 改為預設必裝：修正染色外觀的背面顯示，所有玩家都會自動裝上",
   "材質包 v36：新版星願紫金風格的外觀衣櫃與寵物外觀介面",
   "裝備外觀 1.1.2：新增星屑染色工坊，可為外觀自由三區調色與即時預覽（有勾選「裝備外觀」的人才會更新）",
   "材質包 v35：星火冶煉社「文曲、巨門」與星座特效，以及工坊與冶煉社新版選單",
@@ -24,6 +25,14 @@
   "材質包 v20：新的跨年外觀；肩上坐著魔導生物時，頭飾不會再跟牠疊在一起"
  ],
  "mods": [
+  {
+   "id": "academyoutfit",
+   "name": "裝備外觀",
+   "file": "academyoutfit-forge-1.20.1-1.1.3.jar",
+   "sha256": "4f35aea0dfcfdd07f2568123dad6239f62cb9ee58aba036f551dbc46609dd72c",
+   "size": 80791,
+   "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/4f35aea0dfcfdd07f2568123dad6239f62cb9ee58aba036f551dbc46609dd72c.jar"
+  },
   {
    "id": "alltheleaks",
    "name": "All The Leaks",
@@ -1302,21 +1311,6 @@
     "sha256": "703d5adf990f97b216be65dbd20c501d45c7b3f787bf6500ffe03e34da6ed89a",
     "size": 3834208,
     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/703d5adf990f97b216be65dbd20c501d45c7b3f787bf6500ffe03e34da6ed89a.jar"
-   },
-   "needs": []
-  },
-  {
-   "key": "outfit",
-   "name": "裝備外觀",
-   "desc": "看得到身上配件，要搭配 SPICA 材質包",
-   "recommended": false,
-   "main": {
-    "id": "academyoutfit",
-    "name": "裝備外觀",
-    "file": "academyoutfit-forge-1.20.1-1.1.2.jar",
-    "sha256": "e3c3a058d3723bfab3fb1b45b741b9a5777b3925ab0e18b7742c1c9aa4721737",
-    "size": 80791,
-    "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/e3c3a058d3723bfab3fb1b45b741b9a5777b3925ab0e18b7742c1c9aa4721737.jar"
    },
    "needs": []
   },
