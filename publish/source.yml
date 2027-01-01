@@ -9,6 +9,8 @@
 # 頁面待確認: true 是從 jar 抄來的網址，確認是那個檔的官方下載頁後刪掉這行。
 # 允許手動: true 代表你決定新的必裝模組讓玩家自己抓。
 notes:
+- 材質包 v36：新版星願紫金風格的外觀衣櫃與寵物外觀介面
+- 裝備外觀 1.1.2：新增星屑染色工坊，可為外觀自由三區調色與即時預覽（有勾選「裝備外觀」的人才會更新）
 - 材質包 v35：星火冶煉社「文曲、巨門」與星座特效，以及工坊與冶煉社新版選單
 - 材質包 v34：新版斯碧卡週報與店鋪全套介面，並將 47 項料理名稱改為台灣用語
 - 材質包 v32：店鋪「員工」頁和選人頁，六位員工有了自己的頭像
@@ -30,11 +32,11 @@ notes:
 updater:
   version: 2
 pack:
-  file: SPICA-pack-v35.zip
+  file: SPICA-pack-v36.zip
   desc: 學院專屬的物品與外觀圖案
-  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v35/SPICA-pack-v35.zip
-  sha256: 1c5ad12fe92913365bb1ebca240c927e13392f8319c3b56d36dca4af3cbc1fea
-  size: 33768479
+  url: https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v36/SPICA-pack-v36.zip
+  sha256: ce382a3806be07ba5e1e6fb8ee6734690b6fc6aa088955658022bbf2582d70d3
+  size: 33805471
 mods:
 - id: alltheleaks
   name: All The Leaks
@@ -1349,10 +1351,10 @@ options:
   main:
     id: academyoutfit
     name: 裝備外觀
-    version: 1.0.1
-    file: academyoutfit-forge-1.20.1-1.0.1.jar
-    sha256: 32346895ef60a880b1301faa00ca79245f3ca4fa64a8ef0fa4390dc14f70b723
-    size: 25098
+    version: 1.1.2
+    file: academyoutfit-forge-1.20.1-1.1.2.jar
+    sha256: e3c3a058d3723bfab3fb1b45b741b9a5777b3925ab0e18b7742c1c9aa4721737
+    size: 80791
     可公開: true
   needs: []
 - key: textanimator
