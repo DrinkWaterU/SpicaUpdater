@@ -1,0 +1,1409 @@
+{
+ "format": 1,
+ "version": "2027-01-02.1",
+ "notes": [
+  "裝備外觀 1.1.3 改為預設必裝：修正染色外觀的背面顯示，所有玩家都會自動裝上",
+  "材質包 v36：新版星願紫金風格的外觀衣櫃與寵物外觀介面",
+  "裝備外觀 1.1.2：新增星屑染色工坊，可為外觀自由三區調色與即時預覽（有勾選「裝備外觀」的人才會更新）",
+  "材質包 v35：星火冶煉社「文曲、巨門」與星座特效，以及工坊與冶煉社新版選單",
+  "材質包 v34：新版斯碧卡週報與店鋪全套介面，並將 47 項料理名稱改為台灣用語",
+  "材質包 v32：店鋪「員工」頁和選人頁，六位員工有了自己的頭像",
+  "材質包 v31：修正有裝 Flerovium 的人，離怪物和機器遠一點就會看到牠們缺上面和側面",
+  "材質包 v30：訓練課程「備戰」的訓練機、清潔機和回收陣有了自己的樣子",
+  "材質包 v29：訓練課程「一網打盡」的兩種史萊姆有了自己的樣子",
+  "材質包 v28：新社團卡牌社「Draw」的卡片、卡包、社團教室、卡冊和牌桌",
+  "裝備外觀 1.0.1：修正附近沒有機器，卻突然聽到很大聲的齒輪聲（有勾選「裝備外觀」的人才會更新）",
+  "材質包 v27：特羅里特制服的披布換了顏色，不會再跟褲子混在一起；飛行社、占卜結社的社員章換了新的圖",
+  "材質包 v26：加入之後會用到的選單圖、桌椅模型和特效圖",
+  "材質包 v25：加入之後會用到的選單圖",
+  "材質包 v24：加入之後會用到的特效圖",
+  "材質包 v23：選單補上缺的字，加入之後會用到的選單圖",
+  "材質包 v22：五個社團的頁面全部重畫，每個社團都有自己的房間",
+  "材質包 v21：香料球與彈簧球芯的圖示，魔導生物追球時的愛心和香味",
+  "新增樂器模組 Music Maker：可以演奏樂器、自己寫樂譜、跟朋友合奏",
+  "伺服器也換上了，沒更新會連不進來",
+  "材質包 v20：新的跨年外觀；肩上坐著魔導生物時，頭飾不會再跟牠疊在一起"
+ ],
+ "mods": [
+  {
+   "id": "academyoutfit",
+   "name": "裝備外觀",
+   "file": "academyoutfit-forge-1.20.1-1.1.3.jar",
+   "sha256": "4f35aea0dfcfdd07f2568123dad6239f62cb9ee58aba036f551dbc46609dd72c",
+   "size": 80791,
+   "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/4f35aea0dfcfdd07f2568123dad6239f62cb9ee58aba036f551dbc46609dd72c.jar"
+  },
+  {
+   "id": "alltheleaks",
+   "name": "All The Leaks",
+   "file": "[雙端優化]alltheleaks-1.1.5-1.20.1-forge.jar",
+   "sha256": "8c9a30ac9f4df04fb5067010ef88d7d92e3b510c183080390c4b3c6d8958c0c2",
+   "size": 1273920,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/alltheleaks/files/9505018"
+  },
+  {
+   "id": "another_furniture",
+   "name": "Another Furniture",
+   "file": "another_furniture-forge-1.20.1-3.0.4.jar",
+   "sha256": "421074f4dbb3fd8a5446c03378be70f14bd95feb56b8de7f992b89a5851a8c6d",
+   "size": 2463633,
+   "url": "https://cdn.modrinth.com/data/ulloLmqG/versions/S9tNKT5R/another_furniture-forge-1.20.1-3.0.4.jar"
+  },
+  {
+   "id": "appleskin",
+   "name": "AppleSkin",
+   "file": "appleskin-forge-mc1.20.1-2.5.1.jar",
+   "sha256": "e12419e43e3babc810af289403c5cd96bd7f09809b389acc6bb2f122b4b2a426",
+   "size": 47428,
+   "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/XdXDExVF/appleskin-forge-mc1.20.1-2.5.1.jar"
+  },
+  {
+   "id": "architectury",
+   "name": "Architectury",
+   "file": "[前置]architectury-9.2.14-forge.jar",
+   "sha256": "218b471d0b8a1f6cda14cfc1beb9eeb0df54304500acc6c5613d9b88ec65d9af",
+   "size": 580602,
+   "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar"
+  },
+  {
+   "id": "armourers_workshop",
+   "name": "Armourer's Workshop",
+   "file": "[外觀模組]armourersworkshop-forge-1.20.1-3.4.0-beta.3.jar",
+   "sha256": "7b65b24f4aaaf8dbdc4115068ae7105c82802acac9f093ef4bd7bc1f004a7e82",
+   "size": 6527569,
+   "url": "https://cdn.modrinth.com/data/y4JF3gXL/versions/eO4QxuVh/armourersworkshop-forge-1.20.1-3.4.0-beta.3.jar"
+  },
+  {
+   "id": "attributefix",
+   "name": "AttributeFix",
+   "file": "AttributeFix-Forge-1.20.1-21.0.5.jar",
+   "sha256": "43ccfd91c1a24d1b3c9d3ccf2dd6a86e9f0c2ba442b111a2238fbff3cf88af11",
+   "size": 19499,
+   "url": "https://cdn.modrinth.com/data/lOOpEntO/versions/ihWybkI9/AttributeFix-Forge-1.20.1-21.0.5.jar"
+  },
+  {
+   "id": "automotives",
+   "name": "Create: Automotives - Immersive Vehicles",
+   "file": "create-automotives-1.20.1-V2.jar",
+   "sha256": "4cba85d1eebb510057b04ff477bc34494b9d6b4b915415f184d9e908a275a66d",
+   "size": 8200989,
+   "base": {
+    "file": "create-automotives-1.20.1-V2.jar",
+    "sha256": "b9f72f47cfcd7c54aa0c3e5f600aa34622ed4bc6fcbac0a41e431e07f1871f97",
+    "size": 8191421,
+    "url": "https://cdn.modrinth.com/data/yipFHNZ2/versions/WTfgaLyF/create-automotives-1.20.1-V2.jar"
+   },
+   "add": [
+    {
+     "path": "assets/automotives/language/zh_tw.json",
+     "sha256": "1296fefef69266220fae31367ac1ed24a151dafed3143b7dbd25347f9338917b",
+     "size": 9416,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/1296fefef692-zh_tw.json"
+    }
+   ],
+   "same": [
+    {
+     "sha256": "0708f6be2ef1180c52b828af3ecc88dc7d0f80e0b932246c509712c2b793d404",
+     "size": 8194495
+    }
+   ]
+  },
+  {
+   "id": "azurelib",
+   "name": "AzureLib",
+   "file": "[武器前置]azurelib-neo-1.20.1-3.2.9.jar",
+   "sha256": "4b9ffbb67ece4fc0b171b1791222deb4922eebc2fa6405ab4bc339c038f7239a",
+   "size": 1589160,
+   "url": "https://cdn.modrinth.com/data/7zlUOZvb/versions/UseEzxfs/azurelib-neo-1.20.1-3.2.9.jar"
+  },
+  {
+   "id": "balm",
+   "name": "Balm",
+   "file": "balm-forge-1.20.1-7.3.44.jar",
+   "sha256": "c9dc421214fa3eccdcd5ad4d8974a422acef09396f5ee0f6250ae44cf5902810",
+   "size": 561741,
+   "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/dDN38ae7/balm-forge-1.20.1-7.3.44.jar",
+   "same": [
+    {
+     "sha256": "ad11d968770bb1ce73377626b6f1dcd4ae6f8be1ef6f37cee9b872b8176aebd3",
+     "size": 561741
+    }
+   ]
+  },
+  {
+   "id": "better_climbing",
+   "name": "Better Climbing",
+   "file": "better_climbing-forge-3.jar",
+   "sha256": "9874cd89bc411d42ae863ece554d53be1adc11f1ce7bdd9cfd5c967e5bb7d265",
+   "size": 12199,
+   "url": "https://cdn.modrinth.com/data/ZucWZEBV/versions/DWFhllFz/better_climbing-forge-3.jar"
+  },
+  {
+   "id": "better_weaponry",
+   "name": "Better Weaponry",
+   "file": "better_weaponry-3.1.2-1.20.1-forge.jar",
+   "sha256": "d2f7271dedf14d8c95455c91c92e25bebdf97c1c671fcc096f76e4562f2b5989",
+   "size": 2966290,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/better-weaponry-mod/files/9593836"
+  },
+  {
+   "id": "cloth_config",
+   "name": "Cloth Config v10 API",
+   "file": "[更好戰鬥前置]cloth-config-11.1.136-forge.jar",
+   "sha256": "1e895e85cf5b1e1905ef3178ec155c8badfe22a1577b92c09143a5aa1f4ce0f2",
+   "size": 1181413,
+   "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/t8TXrZvZ/cloth-config-11.1.136-forge.jar"
+  },
+  {
+   "id": "cnpc_contentback",
+   "name": "CustomNPC Items",
+   "file": "[NPC物品]cnpc_items-1.3.1-forge-1.20.1.jar",
+   "sha256": "68c554a6856d3580ca9202220eff7af28e0b0036f412924a66ec501b4277e32e",
+   "size": 1165131,
+   "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/68c554a6856d3580ca9202220eff7af28e0b0036f412924a66ec501b4277e32e.jar"
+  },
+  {
+   "id": "cnpcplus",
+   "name": "CNPC增强",
+   "file": "[NPC模組]cnpcplus-4.1.0-1.20.1Forge.jar",
+   "sha256": "9d932eced148b7af5f7c22d1db1476fb492d5eb1c7f705602e3227f6fd4fce64",
+   "size": 2133371,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/cnpc-plus-fix/files/9588688"
+  },
+  {
+   "id": "combatroll",
+   "name": "Combat Roll",
+   "file": "[戰鬥翻滾]combatroll-forge-1.3.3+1.20.1.jar",
+   "sha256": "e20a4693ff734e5c61dc3fcc32e77c6b850722f2e208728e8643e279d6085b30",
+   "size": 217962,
+   "url": "https://cdn.modrinth.com/data/wGKYL7st/versions/532t65Zz/combatroll-forge-1.3.3%2B1.20.1.jar"
+  },
+  {
+   "id": "connectivity",
+   "name": "Connectivity Mod",
+   "file": "[雙端優化]connectivity-1.20.1-7.7.jar",
+   "sha256": "c77023b250e6d7227b8c1ca92c8dd071a0d98ceadf62cfd9736cdc0eb153b4f8",
+   "size": 122337,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/connectivity/files/8957366"
+  },
+  {
+   "id": "copycats",
+   "name": "Create: Copycats+",
+   "file": "copycats-3.0.10+mc.1.20.1-forge.jar",
+   "sha256": "684a7a65a576d84bee4250b3cc10ddcaa66958cee05b541b1cd99df8bdc0185e",
+   "size": 2003713,
+   "url": "https://cdn.modrinth.com/data/UT2M39wf/versions/LlMxIysb/copycats-3.0.10%2Bmc.1.20.1-forge.jar"
+  },
+  {
+   "id": "coroutil",
+   "name": "CoroUtil",
+   "file": "coroutil-forge-1.20.1-1.3.7.jar",
+   "sha256": "11448808a42c17425cf2ea39701841008683d6ad6e2838a34eef0253251a870f",
+   "size": 64187,
+   "url": "https://cdn.modrinth.com/data/rLLJ1OZM/versions/6rPDKAT8/coroutil-forge-1.20.1-1.3.7.jar"
+  },
+  {
+   "id": "cosmeticarmorreworked",
+   "name": "CosmeticArmorReworked",
+   "file": "[外觀盔甲]cosmeticarmorreworked-1.20.1-v1a.jar",
+   "sha256": "c790e8671625b05ec0aa19272e0ea74ea95619f953e3c6f39a6736af0d386804",
+   "size": 88752,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/files/4600191"
+  },
+  {
+   "id": "craftingtweaks",
+   "name": "CraftingTweaks",
+   "file": "craftingtweaks-forge-1.20.1-18.2.9.jar",
+   "sha256": "1cc83c8c0bee73a2ffa3428ce28e3c17d7f95e26e1a820d8bd7270e0931f8974",
+   "size": 230696,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/crafting-tweaks/files/8019501"
+  },
+  {
+   "id": "crafttweaker",
+   "name": "CraftTweaker",
+   "file": "[雙端]CraftTweaker-forge-1.20.1-14.0.60.jar",
+   "sha256": "dbfe1d27c5ae9d7c191054430412794a5f245a466181f57dc9e278e4ee224981",
+   "size": 3271742,
+   "url": "https://cdn.modrinth.com/data/Xg35A4rS/versions/8GR4gItx/CraftTweaker-forge-1.20.1-14.0.60.jar",
+   "same": [
+    {
+     "sha256": "6bf5887393268e88ec76dff95af4742277bf955d5130464d4ccf792aed9ab6e8",
+     "size": 3271742
+    }
+   ]
+  },
+  {
+   "id": "create",
+   "name": "Create",
+   "file": "create-1.20.1-6.0.8.jar",
+   "sha256": "6fbb910c367dbce8e4fc7e5bf64b6edd4de980906ed00af8e47e4af843c0d9b0",
+   "size": 19170905,
+   "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/8amzvn9x/create-1.20.1-6.0.8.jar"
+  },
+  {
+   "id": "create_central_kitchen",
+   "name": "Create: Central Kitchen",
+   "file": "create_central_kitchen-1.20.1-for-create-6.0.8-1.5.1.jar",
+   "sha256": "133492121aaf465c3ac965ecbf22586f6f6056a7ff066a54f74b68bff9b5bff4",
+   "size": 1499795,
+   "url": "https://cdn.modrinth.com/data/btq68HMO/versions/jMB94kRJ/create_central_kitchen-1.20.1-for-create-6.0.8-1.5.1.jar"
+  },
+  {
+   "id": "create_confectionery",
+   "name": "Create Confectionery",
+   "file": "create-confectionery1.20.1_v1.1.3.jar",
+   "sha256": "20c3fd80603c9d9531e23829802e52d1214c665510df5d9e428167622212315d",
+   "size": 2140544,
+   "url": "https://cdn.modrinth.com/data/WPE5gRs9/versions/3AaYpdLZ/create-confectionery1.20.1_v1.1.3.jar"
+  },
+  {
+   "id": "create_connected",
+   "name": "Create: Connected",
+   "file": "create_connected-1.2.3-mc1.20.1-all.jar",
+   "sha256": "5f584f118f2bda3dfeed8b8fc9198ea143c6988e2f6f04eb63f42c0da8b50e63",
+   "size": 6791072,
+   "url": "https://cdn.modrinth.com/data/Vg5TIO6d/versions/6gnvaVkN/create_connected-1.2.3-mc1.20.1-all.jar"
+  },
+  {
+   "id": "create_hypertube",
+   "name": "Create Hypertube",
+   "file": "create_hypertube-0.6.0-FORGE.jar",
+   "sha256": "1cc0a11d0b78538c15b248ea029d58f1f3bffa6ea8a876fb114da8821a648dc3",
+   "size": 545241,
+   "url": "https://cdn.modrinth.com/data/ATDdrG1y/versions/7IkI5evY/create_hypertube-0.6.0-FORGE.jar"
+  },
+  {
+   "id": "create_ultimate_factory",
+   "name": "Create: Ultimate Factory",
+   "file": "create_ultimate_factory-2.2.4-forge-1.20.1.jar",
+   "sha256": "11ba77c4739666c0f3d71ad0bdd5e77f7d460abf1c93de300fb6d8de35478a89",
+   "size": 234456,
+   "url": "https://cdn.modrinth.com/data/N9QToVpw/versions/PYJJQvb8/create_ultimate_factory-2.2.4-forge-1.20.1.jar"
+  },
+  {
+   "id": "createaddition",
+   "name": "Create Crafts & Additions",
+   "file": "createaddition-1.20.1-1.3.3.jar",
+   "sha256": "9bf3ae15d86ec95d128542caf10e4b5498e49ca02f725b9302d6daecd5eae1db",
+   "size": 1577313,
+   "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/9LgyB6Yb/createaddition-1.20.1-1.3.3.jar"
+  },
+  {
+   "id": "createcafe",
+   "name": "Create Cafe",
+   "file": "createcafe-1.3-1.20.1.jar",
+   "sha256": "40eb1ba848af97b3fcc1a9b7017f77d0046b97699850c129f320082ead7cb1d1",
+   "size": 385400,
+   "url": "https://cdn.modrinth.com/data/O3hKBfwC/versions/2AcLaHRq/createcafe-1.3-1.20.1.jar"
+  },
+  {
+   "id": "createcontraptionterminals",
+   "name": "Create Contraption Terminals",
+   "file": "createcontraptionterminals-1.20-1.2.0.jar",
+   "sha256": "b4ef1e5cc4bef1c6c8bb24c080f2ff585ad21bc6ce8d8caaebe156fb1e00ab22",
+   "size": 88862,
+   "url": "https://cdn.modrinth.com/data/gOPAFzp0/versions/Rdo5tUmb/createcontraptionterminals-1.20-1.2.0.jar"
+  },
+  {
+   "id": "createdeco",
+   "name": "Create Deco",
+   "file": "createdeco-2.0.3-1.20.1-forge.jar",
+   "sha256": "7d6dd0094d18d6bab64fcd7de680ea736015d1a1ffc472d3fe03122bc7aa0864",
+   "size": 3509013,
+   "url": "https://cdn.modrinth.com/data/sMvUb4Rb/versions/e9gaSRMd/createdeco-2.0.3-1.20.1-forge.jar"
+  },
+  {
+   "id": "creategearsandtavern",
+   "name": "Create: Gears and Tavern",
+   "file": "creategearsandtavern-1.1.9-1.20.1.jar",
+   "sha256": "a66b920c04f7b494f37519a76f4a96356b1baa9822cb87ee1d44f83e09943fc7",
+   "size": 867603,
+   "url": "https://cdn.modrinth.com/data/ZjAeukl9/versions/EJ1YP5Ar/creategearsandtavern-1.1.9-1.20.1.jar"
+  },
+  {
+   "id": "creativecore",
+   "name": "CreativeCore",
+   "file": "CreativeCore_FORGE_v2.12.42_mc1.20.1.jar",
+   "sha256": "8d90a490c590613f79e51066bd885e5d93f947ab12790740c9b7cbd4e49b2676",
+   "size": 1144767,
+   "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/HGkNDl47/CreativeCore_FORGE_v2.12.42_mc1.20.1.jar"
+  },
+  {
+   "id": "cupboard",
+   "name": "Cupboard utilities",
+   "file": "[連線優化前置]cupboard-1.20.1-4.2.jar",
+   "sha256": "6a384b880c2429e017f83657438e1fc00d091592cc2860d6d2986094bac5d48f",
+   "size": 33422,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/cupboard/files/8889041"
+  },
+  {
+   "id": "curios",
+   "name": "Curios API",
+   "file": "curios-forge-5.14.1+1.20.1.jar",
+   "sha256": "1e817919a35b37cf30524aaec73f0ca5130452f23f168f844854df282eb8e51f",
+   "size": 398066,
+   "url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/IPQlZkz1/curios-forge-5.14.1%2B1.20.1.jar"
+  },
+  {
+   "id": "customnpcs",
+   "name": "Custom NPCs",
+   "file": "[NPC模組]CustomNPCs-1.20.1-GBPort-Unofficial-1.20.1.20260711.jar",
+   "sha256": "604916a1cd0949fd426cab5fad8f839037d7e6f74d9f18a9afbeaa7731edfc38",
+   "size": 10873769,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/customnpcs-unofficial/files/8414335"
+  },
+  {
+   "id": "diagonalfences",
+   "name": "Diagonal Fences",
+   "file": "DiagonalFences-v8.1.5-1.20.1-Forge.jar",
+   "sha256": "03ae31ac7f33a8c396560bf00188ec3fe78febf77d6930dd814cf18a14a29477",
+   "size": 182476,
+   "url": "https://cdn.modrinth.com/data/IKARgflD/versions/6eK8RyWM/DiagonalFences-v8.1.5-1.20.1-Forge.jar"
+  },
+  {
+   "id": "diegesis",
+   "name": "Diegesis",
+   "file": "diegesis-forge-1.20.1-1.0.0-beta.9.jar",
+   "sha256": "e76519f79c130752cf65d1f4b379f2c2f31c0c65fb5bb1a22b7b83df67a2dd06",
+   "size": 840058,
+   "url": "https://cdn.modrinth.com/data/pyljrXOa/versions/qhkIZwvZ/diegesis-forge-1.20.1-1.0.0-beta.9.jar"
+  },
+  {
+   "id": "displaydelight",
+   "name": "Display Delight",
+   "file": "displaydelight-1.7.0.jar",
+   "sha256": "56d3f0dad434982895963f3eaa8b65f1c21c7f1b1ef8ed8ab1b42458a01464d6",
+   "size": 1163304,
+   "url": "https://cdn.modrinth.com/data/yXepZhp8/versions/fbMqu6gy/displaydelight-1.7.0.jar"
+  },
+  {
+   "id": "dochi_npc",
+   "name": "Dochi`s NPC Core",
+   "file": "dochi_npc_core-0.1.4-forge-1.20.1.jar",
+   "sha256": "843705483ff2f2036b78b13712bd341f7f3393b295bab67f367d956f4564ce36",
+   "size": 3264333,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/dochi-s-npc-core/files/9626052"
+  },
+  {
+   "id": "dochi_warfare",
+   "name": "Dochi`s Warfare",
+   "file": "dochi_warfare-0.3.2-forge-1.20.1.jar",
+   "sha256": "4ae102ff88470d74dd03b85185d2bfa456c94cea5a34190472e95016fca86f11",
+   "size": 2003729,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/dochis-warfare/files/9486296"
+  },
+  {
+   "id": "dochi_warfare_vehicle",
+   "name": "Dochi's Warfare Expanded",
+   "file": "dochi_warfare_expanded-0.3.3-forge-1.20.1.jar",
+   "sha256": "b36a7e88e152081faa427e61aac72b4295dda2c337941526c59bf41174b11f8c",
+   "size": 1473962,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/dochi-s-warfare-expanded/files/9614683"
+  },
+  {
+   "id": "easy_npc",
+   "name": "Easy NPC",
+   "file": "[簡單NPC]easy_npc-forge-1.20.1-7.18.0.jar",
+   "sha256": "3acbab54661d539791340ef18e6327448263e52f5fd93b4ba69880f2415b8e7a",
+   "size": 3056709,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/easy-npc-core/files/9411416"
+  },
+  {
+   "id": "easy_npc_config_ui",
+   "name": "Easy NPC: Config UI",
+   "file": "[簡單NPC]easy_npc_config_ui-forge-1.20.1-7.18.0.jar",
+   "sha256": "0d8b3b7ca42bba5d453cbda6e8c30f9f622c308ba8c85405fd6e195b279ca5c6",
+   "size": 1140111,
+   "url": "https://cdn.modrinth.com/data/uTGjf7vA/versions/UdOZtKBV/easy_npc_config_ui-forge-1.20.1-7.18.0.jar",
+   "same": [
+    {
+     "sha256": "4a5de693aabf0e26114218a3a923c57c3e6dfaab0f4b00b1b4ed183a3e3d3280",
+     "size": 1140111
+    }
+   ]
+  },
+  {
+   "id": "escalated",
+   "name": "Create: Escalated",
+   "file": "escalated-1.2.1+create.6.0.8-mc.1.20.1-forge.jar",
+   "sha256": "17e52207cdc26cafc4c236da4c5eb6cbe3fc8fb30f342ee71f763f5727e9ce7d",
+   "size": 703377,
+   "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/17e52207cdc26cafc4c236da4c5eb6cbe3fc8fb30f342ee71f763f5727e9ce7d.jar"
+  },
+  {
+   "id": "exposure",
+   "name": "Exposure",
+   "file": "exposure-forge-1.20.1-1.9.24.jar",
+   "sha256": "0cdead21f9a70517ada89eb4cdcdd25d96ce7666afadf45b84e8180109a556a3",
+   "size": 2249680,
+   "url": "https://cdn.modrinth.com/data/hB899VmG/versions/vPrmURi1/exposure-forge-1.20.1-1.9.24.jar"
+  },
+  {
+   "id": "fantasy_armor",
+   "name": "Fantasy Armor",
+   "file": "fantasy-armor-1.3.1-1.20.1-forge.jar",
+   "sha256": "fb3414a098ff56c4dcc3d7e734183c3f064ef7e74c6e470d3a04ee435583bac8",
+   "size": 589202,
+   "url": "https://cdn.modrinth.com/data/oVmpjYQ5/versions/e2QSYfvf/fantasy-armor-1.3.1-1.20.1-forge.jar"
+  },
+  {
+   "id": "farmersdelight",
+   "name": "Farmer's Delight",
+   "file": "FarmersDelight-1.20.1-1.3.4.jar",
+   "sha256": "34f03eb671ea1ca579b00c98e4541404cb96d1a292014aed9cc5eb45ad8afbce",
+   "size": 3311051,
+   "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/SiIpcZzM/FarmersDelight-1.20.1-1.3.4.jar"
+  },
+  {
+   "id": "ferritecore",
+   "name": "Ferrite Core",
+   "file": "[雙端優化]ferritecore-6.0.1-forge.jar",
+   "sha256": "9c2c9396a49e796d88497758caa4637d2bcbb433c318e2dd9cebcffbaf0f6c54",
+   "size": 123034,
+   "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar"
+  },
+  {
+   "id": "flavor_immersed_daily",
+   "name": "Flavor Immersed Daily",
+   "file": "flavor_immersed_daily-1.20.1-forge-2026.11.14.jar",
+   "sha256": "3af9548ba00637f2e0fc4a77a26fcbe750f502223696c67056b47c357469b02e",
+   "size": 4976960,
+   "url": "https://cdn.modrinth.com/data/udAEFVga/versions/D1HQDe3i/flavor_immersed_daily-1.20.1-forge-2026.11.14.jar"
+  },
+  {
+   "id": "forgeconfigscreens",
+   "name": "Forge Config Screens",
+   "file": "[雙端優化]ForgeConfigScreens-v8.0.2-1.20.1-Forge.jar",
+   "sha256": "0e2f3e6b962071da3c98292b3836bbfe5b03b8236a83043137a7e29b530ebd8e",
+   "size": 230578,
+   "url": "https://cdn.modrinth.com/data/5WeWGLoJ/versions/YUDLu26S/ForgeConfigScreens-v8.0.2-1.20.1-Forge.jar"
+  },
+  {
+   "id": "fruitsdelight",
+   "name": "Fruits Delight",
+   "file": "fruitsdelight-1.1.3.jar",
+   "sha256": "eaaf3cc0e9ab9bc9baa6af1572d28d4872db21256031e8732723fc0b40527bc5",
+   "size": 1895935,
+   "url": "https://cdn.modrinth.com/data/g6sbyCTu/versions/E7H5IrKI/fruitsdelight-1.1.3.jar",
+   "same": [
+    {
+     "sha256": "ad136ea910d1b09bab90425168f64d841ea4f57d49f8a616da9882c7d6d8aec1",
+     "size": 1895935
+    }
+   ]
+  },
+  {
+   "id": "ftblibrary",
+   "name": "FTB Library",
+   "file": "ftb-library-forge-2001.2.13.jar",
+   "sha256": "41810281b65336265cae2c88412022d02f2f0a3f28c66a06173d86f98acf14a7",
+   "size": 780558,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge/files/8226927"
+  },
+  {
+   "id": "ftbultimine",
+   "name": "FTB Ultimine",
+   "file": "ftb-ultimine-forge-2001.1.8.jar",
+   "sha256": "b80dde55b2c91fd27f09f15ed2aefb0756c7bd704316e488ae8a06b179e85730",
+   "size": 129653,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge/files/7880472"
+  },
+  {
+   "id": "fzzy_config",
+   "name": "Fzzy Config",
+   "file": "fzzy_config-0.7.7+1.20.1+forge.jar",
+   "sha256": "c4acf6fd3ce66ff28050dd9fdbff25c407f98a4911311ff3f59d651acccc9575",
+   "size": 2397175,
+   "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/53kg5uoF/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar"
+  },
+  {
+   "id": "geckolib",
+   "name": "GeckoLib 4",
+   "file": "geckolib-forge-1.20.1-4.8.4.jar",
+   "sha256": "4518779a31b6c2abb92c98b5ad17ef3d60177df68626bfc86c44de2764913c2b",
+   "size": 1038209,
+   "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/aC5KMoNg/geckolib-forge-1.20.1-4.8.4.jar",
+   "same": [
+    {
+     "sha256": "c04abba4fd354dd8c0e8a732f1f05f4dca893d2e1d962b2ab128bbd411478747",
+     "size": 1038209
+    }
+   ]
+  },
+  {
+   "id": "glitchcore",
+   "name": "GlitchCore",
+   "file": "[前置]GlitchCore-forge-1.20.1-0.0.1.1.jar",
+   "sha256": "dedd857b1ee356f002471ec97a2174c7d193d6d1aede60782d0bbe2c241b2a7f",
+   "size": 87551,
+   "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/pYPZ5MNI/GlitchCore-forge-1.20.1-0.0.1.1.jar",
+   "same": [
+    {
+     "sha256": "e42a8b513da08a910c133caeafad9fc2fcc22fdaaa2eb3e2516e9112a5a0db61",
+     "size": 87550
+    }
+   ]
+  },
+  {
+   "id": "gunsmithlib",
+   "name": "GunsmithLib",
+   "file": "gunsmithlib-forge-1.20.1-tacz1.2.0-7.1.1.jar",
+   "sha256": "c767d5ac8d3bf8f213a8910748f77a9cf8e46423b4f4e4c16b7ae060f2717a6e",
+   "size": 1838013,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/gunsmith-lib/files/9500931"
+  },
+  {
+   "id": "gvp",
+   "name": "Immersive Vehicles (MTS/IV) - Kaminari Motor Work [KMW]",
+   "file": "Kaminari Motor Work 2.6.1 16-20.jar",
+   "sha256": "3e25c30d068beeebb94ad0dc2ea3eccee6feaf80264307b4544671ce70d58bf7",
+   "size": 176444149,
+   "base": {
+    "file": "Kaminari Motor Work 2.6.1 16-20.jar",
+    "sha256": "75ceba3502d286796ac733f63fd5b351678b44b4e9da01cf6fedc1b9895af8be",
+    "size": 176296347,
+    "page": "https://www.curseforge.com/minecraft/mc-mods/kaminari-motor-works/files/6549423"
+   },
+   "add": [
+    {
+     "path": "assets/gvp/language/zh_tw.json",
+     "sha256": "93c52cec637168e198a9846af29e79960c0ac633a84916db61f5833c64a91001",
+     "size": 147474,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/93c52cec6371-zh_tw.json"
+    },
+    {
+     "path": "assets/general_pretuned_cars/language/zh_tw.json",
+     "sha256": "af243a5c5bdcea56a714e71daf1a4c85f7188dfda38aaa12359c298b89033bdc",
+     "size": 20,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/af243a5c5bdc-general_pretuned_cars_zh_tw.json"
+    }
+   ],
+   "same": [
+    {
+     "sha256": "015ab0efc68d4eba289e0c049ce396c8322d5c82150f76abf646879cb6cd05f6",
+     "size": 178553853
+    }
+   ]
+  },
+  {
+   "id": "handcrafted",
+   "name": "Handcrafted",
+   "file": "handcrafted-forge-1.20.1-3.0.6.jar",
+   "sha256": "1da3c7c524bfb656bb370757af55f08f1678e8e1cb934e1c4c04aa773ed64a79",
+   "size": 7111059,
+   "url": "https://cdn.modrinth.com/data/pJmCFF0p/versions/N7wZwOFy/handcrafted-forge-1.20.1-3.0.6.jar"
+  },
+  {
+   "id": "handson_delight",
+   "name": "Hands-On Delight",
+   "file": "handson_delight-forge-1.20.1-1.4.1.jar",
+   "sha256": "8e3d9d969aa62949c002dd812d75abff073777167050e453d41e364dbf0a510d",
+   "size": 839001,
+   "url": "https://cdn.modrinth.com/data/akw8BJFr/versions/jccp7uUk/handson_delight-forge-1.20.1-1.4.1.jar"
+  },
+  {
+   "id": "immersive_aircraft",
+   "name": "Immersive Aircraft",
+   "file": "immersive_aircraft-1.5.0+1.20.1-forge.jar",
+   "sha256": "7e00754f893d910f301134e0cada37dde0be36c8df15ebf98a5b6512fa664077",
+   "size": 2441036,
+   "url": "https://cdn.modrinth.com/data/x3HZvrj6/versions/aDUlOdzA/immersive_aircraft-1.5.0%2B1.20.1-forge.jar"
+  },
+  {
+   "id": "ironfurnaces",
+   "name": "Iron Furnaces",
+   "file": "ironfurnaces-1.20.1-4.1.8.jar",
+   "sha256": "e457052522cef1f8644b6929a64eab96de04ce9e6e32a715f1d68d79da26d66b",
+   "size": 612921,
+   "url": "https://cdn.modrinth.com/data/yPlaLxD1/versions/KHAcRQwi/ironfurnaces-1.20.1-4.1.8.jar"
+  },
+  {
+   "id": "irons_rpg_tweaks",
+   "name": "Iron's RPG Tweaks",
+   "file": "[戰鬥優化]irons_rpg_tweaks-1.20.1-2.2.3.jar",
+   "sha256": "d2923546de120541d4e124a0caf044647295e320f4df222bad46d03ceccef674",
+   "size": 291948,
+   "url": "https://cdn.modrinth.com/data/otXdBiS4/versions/MzBQUoDf/irons_rpg_tweaks-1.20.1-2.2.3.jar"
+  },
+  {
+   "id": "jade",
+   "name": "Jade",
+   "file": "[雙端]Jade-1.20.1-Forge-11.13.3.jar",
+   "sha256": "a632c77975e5aedff6322b0072f8b0db3f5d4bf914df6bdcc87d1aea4d5f55f4",
+   "size": 553487,
+   "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/xJQHCmWJ/Jade-1.20.1-Forge-11.13.3.jar"
+  },
+  {
+   "id": "jamlib",
+   "name": "JamLib",
+   "file": "jamlib-forge-1.3.6+1.20.1-patch.1.jar",
+   "sha256": "ad71c5ad93d305fd9c1f1dcecea2b7431886452baca5b324e80ba3c1241a3e3b",
+   "size": 191607,
+   "url": "https://cdn.modrinth.com/data/IYY9Siz8/versions/PDIowNff/jamlib-forge-1.3.6%2B1.20.1-patch.1.jar"
+  },
+  {
+   "id": "jei",
+   "name": "Just Enough Items",
+   "file": "[雙端]jei-1.20.1-forge-15.59.0.210.jar",
+   "sha256": "21491fcd31155ba148633c93dbe069f9895feaa3c2cbc54dc7370b10bb124d60",
+   "size": 1825651,
+   "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/4vbuxppk/jei-1.20.1-forge-15.59.0.210.jar"
+  },
+  {
+   "id": "kaledelights_compat",
+   "name": "森罗乐事：兼容",
+   "file": "[森罗乐事：兼容] kaledelights_compat-1.3.9.jar",
+   "sha256": "11afd917e198eca0da49001c43832e98cd3da60bd26c1c061bcc0f4e65eba720",
+   "size": 841984,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/kaledelights-compat/files/9290072"
+  },
+  {
+   "id": "kaleidoscope_chinesefood",
+   "name": "Kaleidoscope ChineseFood",
+   "file": "kaleidoscope_chinesefood-1.2.0-1.20.1-all.jar",
+   "sha256": "703442e7e5bda9a8ee8b3a49118be5faf00b49cc36c5f9da53aaf6e373f01b0e",
+   "size": 5647360,
+   "url": "https://cdn.modrinth.com/data/cuIIkdlx/versions/tYeQAVbW/kaleidoscope_chinesefood-1.2.0-1.20.1-all.jar"
+  },
+  {
+   "id": "kaleidoscope_contraption",
+   "name": "Kaleidoscope Contraption",
+   "file": "kaleidoscope_contraption-1.0.4-HOTFIX.jar",
+   "sha256": "dd55a6862e7f66cba4ea2340e29877aa70700e7d3b7d1c08b5f037ccbf930974",
+   "size": 475345,
+   "url": "https://cdn.modrinth.com/data/JCCAvv9N/versions/4FjnsEOp/kaleidoscope_contraption-1.0.4-HOTFIX.jar"
+  },
+  {
+   "id": "kaleidoscope_cookery",
+   "name": "Kaleidoscope Cookery",
+   "file": "kaleidoscopecookery-1.6.0-forge+mc1.20.1.jar",
+   "sha256": "0eee5579b36746825d6586c65051d9e68fc84178a19dec4372fc9d64b8629d62",
+   "size": 3607215,
+   "url": "https://cdn.modrinth.com/data/v17FatAc/versions/Ghp0qCKY/kaleidoscopecookery-1.6.0-forge%2Bmc1.20.1.jar"
+  },
+  {
+   "id": "kaleidoscope_flora",
+   "name": "Kaleidoscope Flora",
+   "file": "kaleidoscope_flora-0.3.5.1-all.jar",
+   "sha256": "d4fe3967531ec70146a63eae67eebe9ab5069bc75456351226c2df8ad61e7750",
+   "size": 1034780,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/kaleidoscope-flora/files/9250903"
+  },
+  {
+   "id": "kaleidoscope_grilling",
+   "name": "Kaleidoscope Grilling",
+   "file": "kaleidoscope_grilling-1.1.1-forge1.20.1.jar",
+   "sha256": "8f13c33b0982e6d61344888b663e3ff7c949c0b7af3bc63af9257220f23a0d38",
+   "size": 3269084,
+   "url": "https://cdn.modrinth.com/data/LPZkep5R/versions/dwwwzjdV/kaleidoscope_grilling-1.1.1-forge1.20.1.jar"
+  },
+  {
+   "id": "kaleidoscope_tavern",
+   "name": "Kaleidoscope Tavern",
+   "file": "kaleidoscopetavern-1.2.0-forge+mc1.20.1.jar",
+   "sha256": "eea7862d767b5457f5cf17446053e58a68c883f96b1e13d7304bd5e7ef2cd803",
+   "size": 1749797,
+   "url": "https://cdn.modrinth.com/data/r9RZvhiJ/versions/mUnU2u9e/kaleidoscopetavern-1.2.0-forge%2Bmc1.20.1.jar"
+  },
+  {
+   "id": "kaleidoscope_world_liquor",
+   "name": "Kaleidoscope World Liquor",
+   "file": "kaleidoscope_world_liquor-1.1.13-forge+mc1.20.1-all.jar",
+   "sha256": "793f746624a5d9d4a4c50b9ca7d2a756a4aeb91f092f0a1920e98d8fc988898c",
+   "size": 7462340,
+   "url": "https://cdn.modrinth.com/data/ePVLCraM/versions/Nqt9RpSa/kaleidoscope_world_liquor-1.1.13-forge%2Bmc1.20.1-all.jar"
+  },
+  {
+   "id": "knavesneeds",
+   "name": "KnavesNeeds",
+   "file": "knavesneeds-forge-1.20.1-3.1.0-beta.1.jar",
+   "sha256": "113e1886ef5f22310dc45f059898f0d840b6a53b59be3a0ba666997c296b7e5c",
+   "size": 1504394,
+   "url": "https://cdn.modrinth.com/data/znkjY5Gb/versions/bhjiOy2L/knavesneeds-forge-1.20.1-3.1.0-beta.1.jar"
+  },
+  {
+   "id": "lrtactical",
+   "name": "LesRaisins Tactical Equipments",
+   "file": "lrtactical-forge-1.20.1-0.4.4.jar",
+   "sha256": "0cde358e4828d5781ec4feb30f8a5b08efaea94a0b103670e4c766d6ce54ed1c",
+   "size": 6623446,
+   "url": "https://cdn.modrinth.com/data/AiwNM9O0/versions/6R4xXztr/lrtactical-forge-1.20.1-0.4.4.jar"
+  },
+  {
+   "id": "magistuarmory",
+   "name": "Epic-Knights: Shields, Armor and Weapons",
+   "file": "epic-knights-1.20.1-forge-10.15.jar",
+   "sha256": "5923859b45f6f0f8236f09980f1ead9b48ae9824872a429153d928fd10d5835d",
+   "size": 2904252,
+   "url": "https://cdn.modrinth.com/data/L6jvzao4/versions/gJ59URg4/epic-knights-1.20.1-forge-10.15.jar"
+  },
+  {
+   "id": "magistuarmoryaddon",
+   "name": "Epic Knights: Addon",
+   "file": "epic-knights-addon-1.20.x-forge-2.6.jar",
+   "sha256": "cbaf743ce72199d2007fc9d9199be28d2f805a81a837230cf0d6e8ce828cd193",
+   "size": 2012821,
+   "url": "https://cdn.modrinth.com/data/txMuoRai/versions/xnYQSIH7/epic-knights-addon-1.20.x-forge-2.6.jar"
+  },
+  {
+   "id": "mcwholidays",
+   "name": "Macaw's Holidays",
+   "file": "mcw-holidays-1.1.2-mc1.20.1forge.jar",
+   "sha256": "cad45ab8b38addb4dfbb55eb2cd8038c48f705c162ad98d4322850c987f21d72",
+   "size": 1077731,
+   "base": {
+    "file": "mcw-holidays-1.1.2-mc1.20.1forge.jar",
+    "sha256": "47f33b62170b45a8a4195f83b50e9df468f65027c7e309fc583e9acaeae844cc",
+    "size": 1054907,
+    "url": "https://cdn.modrinth.com/data/rH20L2Lp/versions/InkaO81N/mcw-holidays-1.1.2-mc1.20.1forge.jar"
+   },
+   "add": [
+    {
+     "path": "assets/mcwholidays/lang/zh_tw.json",
+     "sha256": "fce0b2bc4ffa132a8868dc837499ccf2593a86bcc5e501487b95e7aa84cdafb5",
+     "size": 22680,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/fce0b2bc4ffa-zh_tw.json"
+    }
+   ],
+   "same": [
+    {
+     "sha256": "d8b4b2e7694553b7052a192e0bfd7b295dd77d1b465e56215d89f83a0a3c61d6",
+     "size": 1058755
+    }
+   ]
+  },
+  {
+   "id": "moonlight",
+   "name": "Moonlight Library",
+   "file": "[前置]moonlight-1.20-2.16.39-forge.jar",
+   "sha256": "b8488c5004906c8d16f764dd121eaf1c01c7ef614a3f8d6b029f05c9bbcd7754",
+   "size": 1423451,
+   "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/rF6052yd/moonlight-1.20-2.16.39-forge.jar"
+  },
+  {
+   "id": "moreplayermodels",
+   "name": "More Player Models",
+   "file": "[NPC模組擴充]MorePlayerModels-1.20.1.20240409.jar",
+   "sha256": "e6d0d416e4e85506e5354b8267e5596acefded102ea6c271789fce2afbf3db46",
+   "size": 1126197,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/more-player-models/files/5255834"
+  },
+  {
+   "id": "mts",
+   "name": "Immersive Vehicles (formerly MTS)",
+   "file": "Immersive Vehicles-1.20.1-24.0.0.jar",
+   "sha256": "59dfdab4c3f1583a6e973ee1d182219ed9ae1ea9d6eb43bd76b2fd380c0c9dda",
+   "size": 6302318,
+   "base": {
+    "file": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "sha256": "274c68a6b6cf9bd5fd97af8358ce2d58fed2a49685f20079d744e8b74800277b",
+    "size": 6254897,
+    "url": "https://cdn.modrinth.com/data/BCzBuhJ5/versions/xBHmZvmC/Immersive%20Vehicles-1.20.1-24.0.0.jar"
+   },
+   "add": [
+    {
+     "path": "assets/mts/language/zh_tw.json",
+     "sha256": "13905a9347a94a2e79b4c0066cc0126a1e49582f5e1805c84511d002d86dd86e",
+     "size": 44248,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/13905a9347a9-zh_tw.json"
+    },
+    {
+     "path": "assets/mts/lang/zh_tw.json",
+     "sha256": "e56aa19a8fac0cc287213f0cef041de32e98fae92fd54e1a164c766405108781",
+     "size": 2909,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/e56aa19a8fac-lang_zh_tw.json"
+    }
+   ],
+   "same": [
+    {
+     "sha256": "d4b79619ab9c8f56bec1eaf513e7e849389da4b1ad6b0d885c3dcc50da94e8b1",
+     "size": 6245995
+    }
+   ]
+  },
+  {
+   "id": "mtsofficialpack",
+   "name": "Immersive Vehicles (MTS/IV) - Official Content Pack",
+   "file": "MTS Official Pack-1.20.1-V29.jar",
+   "sha256": "68afac1d35cce1e2e5947b1ce290878ab3f19c70ff48a8a637f2af11e05ae766",
+   "size": 71066583,
+   "base": {
+    "file": "MTS Official Pack-1.20.1-V29.jar",
+    "sha256": "a6ca5d37a89fd398cafd96fc8f87673cec5b0247c1651bc0b9f02b23f86c7908",
+    "size": 70997298,
+    "url": "https://cdn.modrinth.com/data/C7TiPPJz/versions/PNN5h914/MTS%20Official%20Pack-1.20.1-V29.jar"
+   },
+   "add": [
+    {
+     "path": "assets/mtsofficialpack/language/zh_tw.json",
+     "sha256": "65694154c8bfd3f0e6cc15d610e42fb7548c42e2828686311b468c6a1ce86cf8",
+     "size": 69125,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/65694154c8bf-zh_tw.json"
+    }
+   ],
+   "same": [
+    {
+     "sha256": "0b5d3a3e7d7748b3ba215660c3679b439a7cf95caec7ead7b9edd3d6cbd76e13",
+     "size": 71016896
+    }
+   ]
+  },
+  {
+   "id": "notrample",
+   "name": "No Trample",
+   "file": "notrample-1.20.1-1.0.1.jar",
+   "sha256": "022acf970473176ba0134c49f4e6f36302b1faedcdde55bcfd7a9f40deb1447c",
+   "size": 8313,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/notrample/files/4764989"
+  },
+  {
+   "id": "npcpathfindinglegacy",
+   "name": "NPC Pathfinding Legacy",
+   "file": "npcpathfindinglegacy-2.0.0.jar",
+   "sha256": "82060d124e7c95835ccedafe03b3aa0504f150cc603b12d8970cd604f9230443",
+   "size": 206348,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/cnpc-npcpathfinding/files/9591005"
+  },
+  {
+   "id": "oamp",
+   "name": "Immersive Vehicles (MTS/IV) - Official Automobile Pack",
+   "file": "OAmP-1.20.1-V3.jar",
+   "sha256": "e02a451547019feede15e7fe22b661b07a7dcfabcb01e255bb097d4b27a5913e",
+   "size": 24298087,
+   "base": {
+    "file": "OAmP-1.20.1-V3.jar",
+    "sha256": "cd7791049191317f332f8b8b2dc89ae77eb733d0921fcf1b521f56907293073d",
+    "size": 24285160,
+    "url": "https://cdn.modrinth.com/data/OP76SB7W/versions/Er1webCv/OAmP-1.20.1-V3.jar"
+   },
+   "add": [
+    {
+     "path": "assets/oamp/language/zh_tw.json",
+     "sha256": "2fcf6bfbd24616063d8f9b8a9ad605b863bfb2fa903c269dee57e0bf101197eb",
+     "size": 12789,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/2fcf6bfbd246-zh_tw.json"
+    }
+   ],
+   "same": [
+    {
+     "sha256": "5ad9589c465065e52a7edd252564ef81b94794d399833aaa1332f531ac02f342",
+     "size": 24288756
+    }
+   ]
+  },
+  {
+   "id": "oelib",
+   "name": "OELib",
+   "file": "oelib-forge-1.20.1-0.3.2.jar",
+   "sha256": "1b7ce6f752980baa55cd6c90d43af93685d53de2637307721e8a5826f06997b4",
+   "size": 4042056,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/oelib/files/9486539"
+  },
+  {
+   "id": "oneenoughitem",
+   "name": "OneEnoughItem",
+   "file": "OneEnoughItem-forge-1.20.1-1.0.10.jar",
+   "sha256": "e3d9c8eb5710bef99a28e7d816c3af50e7f9f1eacc8bc9b7ed77dafeaf793018",
+   "size": 271247,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/one-enough-item/files/9405258"
+  },
+  {
+   "id": "packetfixer",
+   "name": "PacketFixer",
+   "file": "[雙端優化]packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+   "sha256": "12f96ecb8e61e0b3d3f0ca5701f479904904501dd251aa7bb60205afdf6bc2ce",
+   "size": 188661,
+   "url": "https://cdn.modrinth.com/data/c7m1mi73/versions/9F4NGhGR/packetfixer-3.3.2-1.18-1.20.4-merged.jar"
+  },
+  {
+   "id": "patchouli",
+   "name": "Patchouli",
+   "file": "Patchouli-1.20.1-85-FORGE.jar",
+   "sha256": "05f7b5d52f6b8f0fd7f8b4822fa07a192d1394d83a264309c9d221d6d4fd21c5",
+   "size": 642732,
+   "url": "https://cdn.modrinth.com/data/nU0bVIaL/versions/94dtOLgZ/Patchouli-1.20.1-85-FORGE.jar"
+  },
+  {
+   "id": "playeranimator",
+   "name": "Player Animator",
+   "file": "[更好戰鬥前置]player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+   "sha256": "90d9965cb9efdbda29fdc5610be3914cf7008bf5c392ff34f7ab25f96a852691",
+   "size": 181437,
+   "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar"
+  },
+  {
+   "id": "pokebike",
+   "name": "PokeBike",
+   "file": "pokebike-forge-1.20.1-4.1.jar",
+   "sha256": "9e54541debcece84a3810983f353b85d731ab27e4edeac1f6f24dd698c8f949d",
+   "size": 1022084,
+   "base": {
+    "file": "pokebike-forge-1.20.1-4.1.jar",
+    "sha256": "067c54dfad180715367cea4ac562b84bf2d62be69f443dc7f111baa6757a7d70",
+    "size": 1065286,
+    "url": "https://cdn.modrinth.com/data/8eqU62OI/versions/OwV9Rt7b/pokebike-forge-1.20.1-4.1.jar"
+   },
+   "drop": [
+    "com/eliotlash/"
+   ],
+   "add": [
+    {
+     "path": "META-INF/mods.toml",
+     "sha256": "e3c7a5e2d19c8293d4e216352d4e7257851d4e12dc08262b5b4b24452acb448a",
+     "size": 832,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/e3c7a5e2d19c-mods.toml"
+    },
+    {
+     "path": "assets/pokebike/lang/zh_tw.json",
+     "sha256": "9b75f9f9dad2014b4aa206c08d7252c5c10d843ad1c4a6039291ccda2f6f9d6f",
+     "size": 18717,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/9b75f9f9dad2-zh_tw.json"
+    }
+   ],
+   "same": [
+    {
+     "sha256": "befaf14ed48a262fad09474c405069381d28a98d028279922d1e1aadb5a4fc23",
+     "size": 1000953
+    }
+   ]
+  },
+  {
+   "id": "polymorph",
+   "name": "Polymorph",
+   "file": "polymorph-forge-0.49.11+1.20.1.jar",
+   "sha256": "cb633f3a3220ccfd00efbb57fb37bf7be44b5266195103af26add462fa71d86a",
+   "size": 301935,
+   "url": "https://cdn.modrinth.com/data/tagwiZkJ/versions/5lNATnbO/polymorph-forge-0.49.11%2B1.20.1.jar"
+  },
+  {
+   "id": "puzzleslib",
+   "name": "Puzzles Lib",
+   "file": "[雙端前置]PuzzlesLib-v8.1.36-1.20.1-Forge.jar",
+   "sha256": "103f1d46c16023e346802a9b2024db885cf8dc3a43ee5106bcd5ed8165073efd",
+   "size": 1790007,
+   "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/hOfDHA4g/PuzzlesLib-v8.1.36-1.20.1-Forge.jar"
+  },
+  {
+   "id": "railways",
+   "name": "Create: Steam 'n' Rails",
+   "file": "Steam_Rails-1.7.3+forge-mc1.20.1.jar",
+   "sha256": "0e98b72472ff78464f6e69025bb47f942e7f66a976382fbb87ceff765a8b00cf",
+   "size": 17042037,
+   "url": "https://cdn.modrinth.com/data/ZzjhlDgM/versions/7Uk6lWkU/Steam_Rails-1.7.3%2Bforge-mc1.20.1.jar"
+  },
+  {
+   "id": "resourcefullib",
+   "name": "Resourceful Lib",
+   "file": "resourcefullib-forge-1.20.1-2.1.29.jar",
+   "sha256": "b13afb95231d88e1caea5a045967e0fc291b29020b0d26ad39e6f9e9a551fee8",
+   "size": 432753,
+   "url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/OhsHaCcW/resourcefullib-forge-1.20.1-2.1.29.jar"
+  },
+  {
+   "id": "rightclickharvest",
+   "name": "Right Click Harvest",
+   "file": "rightclickharvest-forge-4.7.0-1.20.1.jar",
+   "sha256": "9e87d1d5a580899a3b7e30588aa6c6805b45e9aaf664f9e7f27a67f073f238cd",
+   "size": 288846,
+   "url": "https://cdn.modrinth.com/data/Cnejf5xM/versions/kzsIr1SC/rightclickharvest-forge-4.7.0%2B1.20.1.jar"
+  },
+  {
+   "id": "securitycraft",
+   "name": "SecurityCraft",
+   "file": "SecurityCraft-v1.10.2.1-1.20.1.jar",
+   "sha256": "c4fcd2fa53bb0bc38f8c91f2a20078370c1a302e0dddb1735747f0532ae6c87c",
+   "size": 5143329,
+   "base": {
+    "file": "[1.20.1] SecurityCraft v1.10.2.1.jar",
+    "sha256": "f7c637b291cccd2c4a4f94048a6d08a48065c0618fec03043d6f9e15af27948a",
+    "size": 4995865,
+    "url": "https://cdn.modrinth.com/data/v8jzRtAt/versions/PhNy7dJx/%5B1.20.1%5D%20SecurityCraft%20v1.10.2.1.jar"
+   },
+   "add": [
+    {
+     "path": "assets/securitycraft/lang/zh_tw.json",
+     "sha256": "5a60aed282ea96f2d4ee29f029c342886a9b7f5db1b670183b23ff2e0ae7a53c",
+     "size": 147316,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/5a60aed282ea-zh_tw.json"
+    }
+   ],
+   "same": [
+    {
+     "sha256": "7a694bf0fc971cae9d5d883cab2f5d42b7e0a589621b6a1b85fca499d985d4b3",
+     "size": 5025914
+    }
+   ]
+  },
+  {
+   "id": "simple_weapons",
+   "name": "Simple Weapons",
+   "file": "Simple Weapons 1.4.5 - 1.20.1.jar",
+   "sha256": "b2c739f59101bfbfba7017c5d6c9e63a8ed83493a756f9a3ab5a0933f3b4d170",
+   "size": 457120,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/simple-weapons-for-better-combat/files/4843041"
+  },
+  {
+   "id": "simplyswords",
+   "name": "Simply Swords",
+   "file": "simplyswords-forge-neoforge-1.70.2-1.20.1.jar",
+   "sha256": "642e385ffda914f1b9411f0a457fe5fb5e05aa160dc44392dec9a549c2bcec21",
+   "size": 15765792,
+   "url": "https://cdn.modrinth.com/data/bK3Ubu9p/versions/Na6e94J1/simplyswords-forge-neoforge-1.70.2-1.20.1.jar"
+  },
+  {
+   "id": "simplytooltips",
+   "name": "Simply Tooltips",
+   "file": "SimplyTooltips-forge-0.1.5-1.20.1.jar",
+   "sha256": "a50357b4982132522f48afc6fa625c453359390f8180e4c72f6288ecd46dee3c",
+   "size": 5418741,
+   "url": "https://cdn.modrinth.com/data/6avVoBVB/versions/s87jNabF/SimplyTooltips-forge-0.1.5-1.20.1.jar"
+  },
+  {
+   "id": "sliceanddice",
+   "name": "Create Slice & Dice",
+   "file": "sliceanddice-forge-3.6.0.jar",
+   "sha256": "bafdcbeda044603b59eb16059829a6698c1a58d1ce865b8658e598f2718d315a",
+   "size": 588268,
+   "url": "https://cdn.modrinth.com/data/GmjmRQ0A/versions/KWLI8Ng7/sliceanddice-forge-3.6.0.jar"
+  },
+  {
+   "id": "sophisticatedbackpacks",
+   "name": "Sophisticated Backpacks",
+   "file": "sophisticatedbackpacks-1.20.1-3.26.21.2256.jar",
+   "sha256": "3ec2aa5a143bdc1b2975e749044f28596fccc4479b3e9de5f52cd84d1dc46e38",
+   "size": 1234018,
+   "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/gKcE0zFj/sophisticatedbackpacks-1.20.1-3.26.21.2256.jar"
+  },
+  {
+   "id": "sophisticatedcore",
+   "name": "Sophisticated Core",
+   "file": "sophisticatedcore-1.20.1-1.5.33.2475.jar",
+   "sha256": "922ef2472927dffccc340250aeae11ce5193a4fc6a21b8852b3a6683059acd30",
+   "size": 1783674,
+   "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/rFTJElZC/sophisticatedcore-1.20.1-1.5.33.2475.jar"
+  },
+  {
+   "id": "sophisticatedsorter",
+   "name": "SophisticatedSorter",
+   "file": "SophisticatedSorter-forge-1.20.1-1.1.1.jar",
+   "sha256": "2df8690d9daa53cad8ea307599e0e1ec258b9ae4e1a70f0f9099fad384e5384a",
+   "size": 168225,
+   "url": "https://cdn.modrinth.com/data/2LPywrDb/versions/WvyNJlR3/SophisticatedSorter-forge-1.20.1-1.1.1.jar"
+  },
+  {
+   "id": "sophisticatedstorage",
+   "name": "Sophisticated Storage",
+   "file": "sophisticatedstorage-1.20.1-1.5.17.2230.jar",
+   "sha256": "75d0e3fd14fbc84094e27bc27bd6027561a3c6ef7c8826740a0d9455072316b9",
+   "size": 2100691,
+   "url": "https://cdn.modrinth.com/data/hMlaZH8f/versions/jLlJncYv/sophisticatedstorage-1.20.1-1.5.17.2230.jar",
+   "same": [
+    {
+     "sha256": "4130be3f6c1cb8efd6ee194ea9c0f2fbf5bc40007124a1b4860a3dd982454fc4",
+     "size": 2100691
+    }
+   ]
+  },
+  {
+   "id": "sophisticatedstoragecreateintegration",
+   "name": "Sophisticated Storage Create Integration",
+   "file": "sophisticatedstoragecreateintegration-1.20.1-0.1.26.245.jar",
+   "sha256": "a8c849b3ed0e8d7a98bfe8481b8c1d63448b988544ff01b00cf4e078dca09643",
+   "size": 143152,
+   "url": "https://cdn.modrinth.com/data/MJ0hdevs/versions/FQzCxDWT/sophisticatedstoragecreateintegration-1.20.1-0.1.26.245.jar",
+   "same": [
+    {
+     "sha256": "0ce5216a1555e69bae4bd0d9e2ee1eed68929dcb1c7bd1992da7641af37d19f8",
+     "size": 143152
+    }
+   ]
+  },
+  {
+   "id": "spartanweaponry",
+   "name": "Spartan Weaponry",
+   "file": "SpartanWeaponry-1.20.1-forge-3.2.1-all.jar",
+   "sha256": "2736ac2dd52a7b3a188df454e61a4154cd36e273fa770f3ab89dcf6e732e88ad",
+   "size": 2834011,
+   "url": "https://cdn.modrinth.com/data/icU5P2Mk/versions/4U6gwadt/SpartanWeaponry-1.20.1-forge-3.2.1-all.jar"
+  },
+  {
+   "id": "superbwarfare",
+   "name": "Superb Warfare",
+   "file": "superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar",
+   "sha256": "559930003f638080de648a8621821d785158768c3f69a762094ef4c8d3c4cc12",
+   "size": 42118965,
+   "url": "https://cdn.modrinth.com/data/Cd3DYqzn/versions/81Iyv9ao/superbwarfare-0.8.9.2-mc1.20.1-65d985a64-all.jar"
+  },
+  {
+   "id": "tacz",
+   "name": "Timeless & Classics Guns: Zero",
+   "file": "tacz-forge-1.20.1-1.2.0-hotfix.jar",
+   "sha256": "6b26506e73cfbc8ad56c39d4da09b9463dfa7e23b8b13389b80354e526548f5d",
+   "size": 68740249,
+   "url": "https://cdn.modrinth.com/data/SzzJttH8/versions/4yAbMXbz/tacz-forge-1.20.1-1.2.0-hotfix.jar"
+  },
+  {
+   "id": "terrablender",
+   "name": "TerraBlender",
+   "file": "[前置]TerraBlender-forge-1.20.1-3.0.1.10.jar",
+   "sha256": "c77a13e3879f9f991cf592abac60ad0c6d2ed17f5ff697ec2db3872b22902d4a",
+   "size": 107533,
+   "url": "https://cdn.modrinth.com/data/kkmrDlKT/versions/zGconCHG/TerraBlender-forge-1.20.1-3.0.1.10.jar",
+   "same": [
+    {
+     "sha256": "c109016f46ca9bdae69976bf080bbf2e8e5968cb66c0a78845f8ca6af5dbbeb1",
+     "size": 107532
+    }
+   ]
+  },
+  {
+   "id": "thedarkcolour.kotlinforforge",
+   "name": "thedarkcolour.kotlinforforge",
+   "file": "kotlinforforge-4.12.0-all.jar",
+   "sha256": "6a66c6a68ec09f8717cdbf06883394f0ee24d7cd826b7134a0f81839e8e720ae",
+   "size": 7442998,
+   "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/Zsh14XeQ/kotlinforforge-4.12.0-all.jar"
+  },
+  {
+   "id": "thirtyyearswar",
+   "name": "Epic Knights: Thirty Years War",
+   "file": "epic-knights-thirty-years-war-1.20.1-forge-1.3.jar",
+   "sha256": "58ce0a39a003a37f54abd64507c20fe72c86c2be42221dd68407d9678d8976b7",
+   "size": 617837,
+   "url": "https://cdn.modrinth.com/data/xi1oLHvr/versions/ZfACdNgP/epic-knights-thirty-years-war-1.20.1-forge-1.3.jar"
+  },
+  {
+   "id": "toms_storage",
+   "name": "Tom's Simple Storage Mod",
+   "file": "toms_storage-1.20-1.7.1.jar",
+   "sha256": "08552be86f960111e501227707dc089c91b8a55f6c1be09baee188338576ff9b",
+   "size": 520148,
+   "url": "https://cdn.modrinth.com/data/XZNI4Cpy/versions/XELeoPjZ/toms_storage-1.20-1.7.1.jar"
+  },
+  {
+   "id": "torchmaster",
+   "name": "Torchmaster",
+   "file": "torchmaster-20.1.9.jar",
+   "sha256": "7c8984a2dc11c29147d0677958e9146a18578068bc00fbfcb1cddbaa60557682",
+   "size": 119348,
+   "url": "https://cdn.modrinth.com/data/Tl8ESrhX/versions/OTbqpyC8/torchmaster-20.1.9.jar"
+  },
+  {
+   "id": "trmt",
+   "name": "The Roads More Travelled",
+   "file": "trmt-0.5.1b-1.20.1-forge.jar",
+   "sha256": "f93ce88322cfe4e1636d83e2a536ec9acd032f217b5ed9a3312acbe6ae804d5c",
+   "size": 133648,
+   "url": "https://cdn.modrinth.com/data/74oZhrEe/versions/IF9Bui2r/trmt-0.5.1b-1.20.1-forge.jar"
+  },
+  {
+   "id": "visual_item_edit",
+   "name": "Visual Item Edit",
+   "file": "visual_item_edit-2.0.0.3-forge-1.20.1.jar",
+   "sha256": "17e14371d05da55be53964ea22b6e7755b7e32913c7e39e92110aa43b5cfbaa6",
+   "size": 342655,
+   "url": "https://cdn.modrinth.com/data/zSVQRerM/versions/3yvGPJKP/visual_item_edit-2.0.0.3-forge-1.20.1.jar"
+  },
+  {
+   "id": "visual_keybinder",
+   "name": "Raw's Visual Keybinder",
+   "file": "visual_keybinder-1.20.1 - 0.1.12.jar",
+   "sha256": "9dadb23df8b1b232499565bc486220af6f81f62d2bfe6fe6e9deeb9502df0847",
+   "size": 258438,
+   "page": "https://www.curseforge.com/minecraft/mc-mods/raws-visual-keybinder/files/7776129"
+  },
+  {
+   "id": "waterframes",
+   "name": "WaterFrames",
+   "file": "waterframes-FORGE-mc1.20.1-v2.1.22.jar",
+   "sha256": "e7727c11b4d32aa25a7f1176cddef5f230f6f6b6dda3e37bf418b7f025b39ed8",
+   "size": 255481,
+   "url": "https://cdn.modrinth.com/data/eBzFuVTM/versions/v8wcp1KM/waterframes-FORGE-mc1.20.1-v2.1.22.jar"
+  },
+  {
+   "id": "watermedia",
+   "name": "WaterMedia",
+   "file": "watermedia-2.1.37.jar",
+   "sha256": "cdd8e1b50e4dee0892c5ed02724cea6b1a74d2b718c7e974c9cfc0efa8c10389",
+   "size": 37046674,
+   "url": "https://cdn.modrinth.com/data/G922NeHS/versions/fB0LmHnR/watermedia-2.1.37.jar"
+  },
+  {
+   "id": "watut",
+   "name": "What Are They Up To",
+   "file": "watut-forge-1.20.1-1.2.3.jar",
+   "sha256": "19a7291187e1074dac0ade56f95cdb84936e8563c55afdc0b86c90ea7cd80a9e",
+   "size": 435496,
+   "url": "https://cdn.modrinth.com/data/AtB5mHky/versions/GpiXMxvP/watut-forge-1.20.1-1.2.3.jar"
+  },
+  {
+   "id": "waystones",
+   "name": "Waystones",
+   "file": "waystones-forge-1.20.1-14.1.21.jar",
+   "sha256": "fd6fe3c645328ea7be5bc6723d02c881e34650e0cbd4527ba59e42fa4cbe3c80",
+   "size": 536782,
+   "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar"
+  },
+  {
+   "id": "weaponmaster_ydm",
+   "name": "YDM's Weapon Master",
+   "file": "[武器展示外觀]weaponmaster_ydm-forge-1.20.1-4.2.3.jar",
+   "sha256": "da63af14bd71b0be80376ed5ccc4e3669214e0e8baa5c7c1bbfa83d567513e9a",
+   "size": 283977,
+   "url": "https://cdn.modrinth.com/data/qi1sj2da/versions/D7JWWIQX/weaponmaster_ydm-forge-1.20.1-4.2.3.jar"
+  },
+  {
+   "id": "worldedit",
+   "name": "WorldEdit",
+   "file": "worldedit-mod-7.2.15.jar",
+   "sha256": "17db6b3e94f52d25426684663e1e1846823cbb7907f1c365ac329e5bc7bfaf2c",
+   "size": 5825402,
+   "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/Wrlqaul6/worldedit-mod-7.2.15.jar"
+  },
+  {
+   "id": "xercamusic",
+   "name": "Music Maker",
+   "file": "xercamusic-1.20.1-1.2.0.jar",
+   "sha256": "1e88c7429f7e44f3c72e370f96cae4437a843b8b4f74975e4daccf631f3c8aeb",
+   "size": 9763550,
+   "base": {
+    "file": "xercamusic-1.20.1-1.2.0.jar",
+    "sha256": "fc3c8530877760a582e678f3b752bc43d5b30ac174ecb592fcb09b985a7cd2bb",
+    "size": 9757379,
+    "url": "https://cdn.modrinth.com/data/qQpWCN75/versions/M6dVu5fY/xercamusic-1.20.1-1.2.0.jar"
+   },
+   "add": [
+    {
+     "path": "assets/xercamusic/lang/zh_tw.json",
+     "sha256": "0da0ec42f7232c44e2d945eabc0476586f4c3c6ba9a93145207f54093c94320a",
+     "size": 6029,
+     "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/0da0ec42f723-zh_tw.json"
+    }
+   ]
+  },
+  {
+   "id": "xercapaint",
+   "name": "Joy of Painting",
+   "file": "xercapaint-1.20.1-2.0.0.jar",
+   "sha256": "7f107dc517bbc9f859f311624c90897dfd8ea493d10bf12a7b7e57a9aa8d77a7",
+   "size": 431716,
+   "url": "https://cdn.modrinth.com/data/YOs4tZea/versions/lK1v231e/xercapaint-1.20.1-2.0.0.jar"
+  },
+  {
+   "id": "yuushya",
+   "name": "Yuushya",
+   "file": "yuushya-1.20.1-forge-2.3.0.jar",
+   "sha256": "2c9585c2433958fd173f9a658e08dfc0dbbe5322fdeee3b8e0510222a159ecf1",
+   "size": 28166084,
+   "url": "https://cdn.modrinth.com/data/lfVtagkm/versions/4fDihvYF/yuushya-1.20.1-forge-2.3.0.jar"
+  }
+ ],
+ "options": [
+  {
+   "key": "video",
+   "name": "畫框影片",
+   "desc": "畫框可以播 YouTube、B 站的影片",
+   "recommended": false,
+   "main": {
+    "id": "watermedia_youtube_plugin",
+    "name": "WaterMedia YT Plugin（斯碧卡專用版）",
+    "file": "watermedia_youtube_plugin-2.1.3-spica9.jar",
+    "sha256": "703d5adf990f97b216be65dbd20c501d45c7b3f787bf6500ffe03e34da6ed89a",
+    "size": 3834208,
+    "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/703d5adf990f97b216be65dbd20c501d45c7b3f787bf6500ffe03e34da6ed89a.jar"
+   },
+   "needs": []
+  },
+  {
+   "key": "textanimator",
+   "name": "Text Animator",
+   "desc": "劇情文字會晃動、變色",
+   "recommended": false,
+   "main": {
+    "id": "textanimator",
+    "name": "Text Animator",
+    "file": "TextAnimator-1.20.1-Forge-2.5.4.jar",
+    "sha256": "afe67b01c4b5ea2e29c5d1cf9a05c3a5fff714899c08c12f702c944d2371e584",
+    "size": 237206,
+    "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/afe67b01c4b5ea2e29c5d1cf9a05c3a5fff714899c08c12f702c944d2371e584.jar"
+   },
+   "needs": []
+  },
+  {
+   "key": "bridging",
+   "name": "BridgingMod",
+   "desc": "搭橋、往外放方塊比較順手",
+   "recommended": false,
+   "main": {
+    "id": "bridgingmod",
+    "name": "Bridging Mod",
+    "file": "BridgingMod-2.5.1+1.20.1.forge-release.jar",
+    "sha256": "0f6ef58e1296a6b8d7e459bfead62d28000321e2ea15e386d4527f06d726720b",
+    "size": 3581195,
+    "url": "https://cdn.modrinth.com/data/lO3s8hjs/versions/gzg9vbI3/BridgingMod-2.5.1%2B1.20.1.forge-release.jar"
+   },
+   "needs": [
+    {
+     "id": "yet_another_config_lib_v3",
+     "name": "YetAnotherConfigLib",
+     "file": "YetAnotherConfigLib-3.4.2+1.20.1-forge.jar",
+     "sha256": "190998d77f4aaf91a16ba3697a9e43f9e142674d85eada0514f4478469826b8c",
+     "size": 1075392,
+     "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/lALu7fvN/YetAnotherConfigLib-3.4.2%2B1.20.1-forge.jar"
+    }
+   ]
+  },
+  {
+   "key": "ivfix",
+   "name": "IV 顯示修正",
+   "desc": "載具常看不見或很卡的人再開",
+   "recommended": false,
+   "main": {
+    "id": "ivrenderfix",
+    "name": "Immersive Vehicles Render Fix",
+    "file": "ivrenderfix-forge-1.20.1-1.0.0-visible.9.jar",
+    "sha256": "27efce7645bb813904fb3df064dd496d538d92da0f9494614e8cbb78dd617137",
+    "size": 214808,
+    "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/27efce7645bb813904fb3df064dd496d538d92da0f9494614e8cbb78dd617137.jar"
+   },
+   "needs": []
+  }
+ ],
+ "remove": [
+  {
+   "id": "dragnvehicles"
+  },
+  {
+   "id": "iwannaskate",
+   "force": true
+  },
+  {
+   "id": "citadel",
+   "force": true
+  },
+  {
+   "id": "bettercombat",
+   "force": true
+  },
+  {
+   "id": "cnpccombat",
+   "force": true
+  },
+  {
+   "id": "immediatelyfast"
+  }
+ ],
+ "pack": {
+  "file": "SPICA-pack-v36.zip",
+  "sha256": "ce382a3806be07ba5e1e6fb8ee6734690b6fc6aa088955658022bbf2582d70d3",
+  "size": 33805471,
+  "url": "https://github.com/DrinkWaterU/LegendEternal2-pack/releases/download/v36/SPICA-pack-v36.zip",
+  "desc": "學院專屬的物品與外觀圖案"
+ },
+ "updater": {
+  "version": 2,
+  "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/6a468aba070324e2e45bc7b4568f1dc9fc96e0963a4b13b8b9aec0e046c87743.exe",
+  "sha256": "6a468aba070324e2e45bc7b4568f1dc9fc96e0963a4b13b8b9aec0e046c87743",
+  "size": 318976
+ }
+}

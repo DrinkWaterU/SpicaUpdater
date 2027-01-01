@@ -273,29 +273,29 @@ class InitTest(Base):
 
     def test_defaults(self):
         self.both("core.jar", "core")
-        make_jar(self.client, "outfit.jar", "academyoutfit")
+        make_jar(self.client, "ta.jar", "textanimator")
         self.init()
         src = self.source()
         self.assertEqual([r["id"] for r in src["remove"]],
                          ["dragnvehicles", "iwannaskate", "citadel", "bettercombat", "cnpccombat", "immediatelyfast"])
-        outfit = next(o for o in src["options"] if o["key"] == "outfit")
-        self.assertTrue(outfit["main"]["可公開"])
-        self.assertFalse(outfit["recommended"])
+        ta = next(o for o in src["options"] if o["key"] == "textanimator")
+        self.assertTrue(ta["main"]["可公開"])
+        self.assertFalse(ta["recommended"])
         self.assertFalse(self.entry(src, "core")["可公開"])
         for option in sources.OPTIONS:
             self.assertLessEqual(len(option["desc"]), 25, option["desc"])
 
     def test_file_name_kept_until_content_changes(self):
         self.both("core.jar", "core")
-        make_jar(self.client, "old-name.jar", "academyoutfit", "1.0")
+        make_jar(self.client, "old-name.jar", "textanimator", "1.0")
         self.init()
-        self.edit(lambda s: s["options"][0]["main"].update(file="outfit-1.0.jar"))
+        self.edit(lambda s: s["options"][0]["main"].update(file="ta-1.0.jar"))
         self.init()
-        self.assertEqual(self.source()["options"][0]["main"]["file"], "outfit-1.0.jar")
+        self.assertEqual(self.source()["options"][0]["main"]["file"], "ta-1.0.jar")
         (self.client / "old-name.jar").unlink()
-        make_jar(self.client, "outfit-1.1.jar", "academyoutfit", "1.1")
+        make_jar(self.client, "ta-1.1.jar", "textanimator", "1.1")
         self.init()
-        self.assertEqual(self.source()["options"][0]["main"]["file"], "outfit-1.1.jar")
+        self.assertEqual(self.source()["options"][0]["main"]["file"], "ta-1.1.jar")
 
     def test_rerun_keeps_hand_edits(self):
         self.both("core-1.jar", "core", "1.0", on_modrinth=False, url="https://github.com/a/b")
@@ -389,6 +389,8 @@ class BuildTest(Base):
         (self.server / "gone.jar").unlink()
         self.assertEqual(self.build("stable")[0], 1)
         self.assertEqual(self.build("test")[0], 0)
+        self.edit(lambda s: self.entry(s, "gone").update(純客戶端=True))
+        self.assertEqual(self.build("stable")[0], 0)
 
     # 擋下三：檔案沒上傳完就換清單
     def test_block_list_before_files_verified(self):

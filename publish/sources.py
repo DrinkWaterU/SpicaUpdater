@@ -30,8 +30,6 @@ CURSEFORGE = {
 OPTIONS = [
     {"key": "video", "name": "畫框影片", "desc": "畫框可以播 YouTube、B 站的影片",
      "main": "watermedia_youtube_plugin", "needs": ["watermedia"]},
-    {"key": "outfit", "name": "裝備外觀", "desc": "看得到身上配件，要搭配 SPICA 材質包",
-     "main": "academyoutfit", "needs": []},
     {"key": "textanimator", "name": "Text Animator", "desc": "劇情文字會晃動、變色",
      "main": "textanimator", "needs": []},
     {"key": "bridging", "name": "BridgingMod", "desc": "搭橋、往外放方塊比較順手",
@@ -56,6 +54,7 @@ HEADER = """# 斯碧卡更新器的來源檔。init 產生，可以手改；改�
 # notes：給玩家看的這次更新內容。remove：要移走的（force: true＝留著會連不進伺服器）。
 # 不再管：從清單拿掉、但不用從玩家電腦移走的代號。
 # 可公開: false 不會上傳。版本可不同: true 不擋版本差異。不寫進清單: 原因（更新器完全不管它）。
+# 純客戶端: true 代表只裝在玩家端、伺服器沒有的必裝模組。
 # base／add／drop：抓官方原版再放進我們的小檔。add 是「jar 裡的路徑: 檔案」。
 # 官方檔、下載頁對應、curseforge：pages 指令填的。curseforge 可以手填專案代號幫它找。
 # 頁面待確認: true 是從 jar 抄來的網址，確認是那個檔的官方下載頁後刪掉這行。
@@ -81,7 +80,7 @@ def load(path):
             data[key] = empty
     # 「否」「no 」這類字在程式裡都算「是」，開關只收 true／false
     for item in [*entries(data), *data["options"], *data["remove"]]:
-        for key in ("可公開", "版本可不同", "頁面待確認", "允許手動", "代號待確認", "附原始碼", "recommended", "force"):
+        for key in ("可公開", "版本可不同", "純客戶端", "頁面待確認", "允許手動", "代號待確認", "附原始碼", "recommended", "force"):
             if key in item and type(item[key]) is not bool:
                 raise SourceError(f"source.yml 的「{item.get('name') or item.get('id')}」：{key} 只能寫 true 或 false。")
     return data

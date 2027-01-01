@@ -464,6 +464,8 @@ def _check_folders(out, source, stable, client, server, ignored):
         f"{e['name']}：清單 {e.get('version')}、伺服器 {server[e['id']][0]['version']}" for e in listed_mods
         if e.get("版本可不同") and server.get(e["id"]) and server[e["id"]][0]["version"] != e.get("version")])
     for entry in listed_mods:
+        if entry.get("純客戶端"):
+            continue
         copies = server.get(entry["id"])
         if not copies:
             if not (jar := jar_of(entry, client)) or not jar["provides"] & set(needed):
