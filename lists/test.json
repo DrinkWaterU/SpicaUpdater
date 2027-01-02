@@ -1,7 +1,8 @@
 {
  "format": 1,
- "version": "2027-01-02.12",
+ "version": "2027-01-02.13",
  "notes": [
+  "裝備外觀 1.5.1：修正整合衣櫃傳說／稀有／普通階級色與卡片底色、活動卡池顯示中文名、3D 試衣鏡背飾跟隨角色浮動，並改為點卡片試穿＋右側按鈕穿戴防誤穿",
   "裝備外觀 1.5.0：全新四合一現代深色整合衣櫃（衣櫃與圖鑑、星屑染色、星徽工坊、寵物外觀），支援即時 3D 試衣鏡、搜尋篩選、長按確認與寵物星屑自由染色",
   "裝備外觀 1.4.1：星徽繪製工坊新增 360° 3D 玩家即時穿戴預覽，並修正紋章動態貼合制服與皮膚最外層表面",
   "裝備外觀 1.4.0：新增星徽繪製工坊（自己畫紋章），支援 16×16 像素繪製與左胸／右胸／左臂／右臂／背後配戴",
@@ -33,10 +34,10 @@
   {
    "id": "academyoutfit",
    "name": "裝備外觀",
-   "file": "academyoutfit-forge-1.20.1-1.5.0.jar",
-   "sha256": "1eb37a9e3a52a8ed7c44ea75b84f79cff3245b987593d537fd4db56e7613a524",
-   "size": 1488995,
-   "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/1eb37a9e3a52a8ed7c44ea75b84f79cff3245b987593d537fd4db56e7613a524.jar"
+   "file": "academyoutfit-forge-1.20.1-1.5.1.jar",
+   "sha256": "751300a4ac3172bcf84a5fc8eb0b0bcb1a95001eb73bc19fc0e51b0405977eae",
+   "size": 1492116,
+   "url": "https://github.com/DrinkWaterU/SpicaUpdater/releases/download/files/751300a4ac3172bcf84a5fc8eb0b0bcb1a95001eb73bc19fc0e51b0405977eae.jar"
   },
   {
    "id": "alltheleaks",
